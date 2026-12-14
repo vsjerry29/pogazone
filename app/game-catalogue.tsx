@@ -33,7 +33,6 @@ function GamePhoto({ game }: { game: Game }) {
     };
   }, [game, frame.current.id]);
 
-  const photo = gamePhotos[frame.current.id];
 
   return <figure className="exhibit" data-preview={frame.current.id}>
     <div className="exhibit-window">
@@ -50,7 +49,6 @@ function GamePhoto({ game }: { game: Game }) {
     </div>
     <figcaption className="exhibit-caption">
       <span aria-live="polite">{frame.current.name}</span>
-      {photo && (photo.kind === "ai" || photo.label) && <small className="exhibit-label">{photo.kind === "ai" ? "AI-generated illustration" : photo.label}</small>}
     </figcaption>
   </figure>;
 }
@@ -120,25 +118,11 @@ export function GameCatalogue({ selected, toggleGame }: {
           {category === index && <div className="game-details"><p>{preview.description}</p></div>}
         </div>
       </div>)}
-      <p className="catalogue-note">Catch the Baton and Foosball are our main offerings. Board games are available on request. All bookings are subject to availability confirmation.</p>
+      <p className="catalogue-note">Catch the Baton and Foosball are our main offerings. Board games are available on request. All bookings are subject to availability confirmation. Catalogue images illustrate example setups.</p>
       <div className="selection-bar">
         <p aria-live="polite">{selected.length === 1 ? "1 game shortlisted" : `${selected.length} games shortlisted`}</p>
         <a className="strike" href="#booking">Plan your event <span><Symbol name="arrow" size={20} /></span></a>
       </div>
-      <details className="photo-credits" id="photo-credits">
-        <summary>Photo credits <Symbol name="plus" size={17} /></summary>
-        <p>Images show reference setups. Photographs are cropped and colour graded.</p>
-        <ul role="list">
-          {catalogue.flatMap(item => item.games).map(game => {
-            const photo = gamePhotos[game.id];
-            if (photo?.kind !== "reference") return null;
-            return <li key={game.id}>
-              <strong>{game.name}</strong>
-              <span><a href={photo.source} target="_blank" rel="noreferrer">{photo.title}</a> by {photo.artist} <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a></span>
-            </li>;
-          })}
-        </ul>
-      </details>
     </div>
   </section>;
 }

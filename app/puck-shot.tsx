@@ -23,10 +23,10 @@ export function PuckShot() {
     setLanding(Math.round(Math.pow(power / 100, 1.36) * 100));
   }
 
-  return <section className="play" id="puck" aria-labelledby="play-title">
-    <div className="wrap play-grid">
+  return <div className="puck-demo">
+    <div className="play-grid">
       <div className="play-copy">
-        <h2 id="play-title">Puck shot</h2>
+        <h3 className="arcade-game-title">Puck shot</h3>
         <p>Set the power and shoot. Try to stop the puck in the centre of the target.</p>
       </div>
       <div className="puck-table">
@@ -48,5 +48,5 @@ export function PuckShot() {
         </div>
       </div>
     </div>
-  </section>;
+  </div>;
 }

@@ -4,7 +4,7 @@ import { useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { Symbol } from "./art";
 import { eventTypes, type Game } from "./content";
-import { PuckShot } from "./puck-shot";
+import { Arcade } from "./arcade/arcade";
 import { GameCatalogue } from "./game-catalogue";
 
 const greeting = "Hi Pogazone, I'd like to enquire about games for an upcoming event.";
@@ -68,7 +68,7 @@ export function EventSite({ phone }: { phone: string | null }) {
   return <>
     <GameCatalogue selected={selected} toggleGame={toggleGame} />
 
-    <PuckShot />
+    <Arcade />
 
     <section className="events" id="events" aria-labelledby="events-title">
       <div className="wrap events-grid">
