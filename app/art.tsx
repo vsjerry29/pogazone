@@ -1,37 +1,25 @@
-type SymbolName = "arrow" | "down" | "plus" | "minus" | "whatsapp";
+type Glyph = "arrow" | "down" | "plus" | "check" | "close" | "whatsapp";
 
-export function Symbol({ name, size = 22 }: { name: SymbolName; size?: number }) {
-  if (name === "whatsapp") {
-    return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.6 11.8a8.6 8.6 0 0 1-12.7 7.6L4 20.5l1.1-3.9a8.6 8.6 0 1 1 15.5-4.8Z"/><path d="M8.9 8.3c-.8.3-1 1.7-.4 2.8a9 9 0 0 0 4.6 4.2c1.2.4 2.4-.1 2.7-1l-2.2-1.3-.9.8a6.7 6.7 0 0 1-2.9-2.8l.6-.9-.8-1.7-.7-.1Z"/></svg>;
-  }
-  const shapes = {
-    arrow: "M4 17 17 4m-10 0h10v10",
-    down: "M11 3v14m-5-5 5 5 5-5",
-    plus: "M5 11h12m-6-6v12",
-    minus: "M5 11h12",
+export function Symbol({ name, size = 21 }: { name: Glyph; size?: number }) {
+  const lines = {
+    arrow: "M3.5 10h12.8m-5.2-5.2 5.2 5.2-5.2 5.2",
+    down: "M10 3.5v12.8m-5.2-5.2 5.2 5.2 5.2-5.2",
+    plus: "M4 10h12m-6-6v12",
+    check: "M4 10.3 8 14l8-8",
+    close: "m5 5 10 10m0-10L5 15",
+    whatsapp: "M17.6 9.9a7.5 7.5 0 0 1-11.2 6.5l-3.9 1 1.1-3.6a7.5 7.5 0 1 1 14-3.9ZM7.2 6.5c-1 .3-.8 2.2 0 3.3a7.4 7.4 0 0 0 3.8 3c1.4.3 2-.4 2.2-1.1l-1.9-1.1-.8.6a5.5 5.5 0 0 1-2.3-2.2l.5-.8-.8-1.6-.7-.1Z",
   };
-  return <svg width={size} height={size} viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={shapes[name]} /></svg>;
+  return <svg width={size} height={size} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={lines[name]} /></svg>;
 }
 
-export function Mark({ size = 34 }: { size?: number }) {
-  return <svg width={size} height={size} viewBox="0 0 40 40" fill="none" aria-hidden="true">
-    <path d="M5 31 16 8h11c5 0 8 3 8 7 0 6-4 10-10 10h-8l-3 6H5Z" fill="currentColor" />
-    <path d="M19 18h6c2 0 3-1 3-3 0-1-.7-1.5-2-1.5h-5L19 18Z" fill="var(--mark-ground, #f3f4e7)" />
-    <path d="M25 30h9l-3 6h-9l3-6Z" fill="currentColor" />
-  </svg>;
+export function Mark() {
+  return <svg width="34" height="34" viewBox="0 0 44 44" fill="currentColor" aria-hidden="true"><path d="M4 29 19 9h15l-7 10h9L22 37h-9l7-10H4z"/><circle cx="36" cy="8" r="3"/></svg>;
 }
 
-export function Court({ className }: { className?: string }) {
-  return <svg className={className} viewBox="0 0 640 455" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
-    <path d="M-102 358 223 33q18-18 44-18h317q48 0 48 48v168q0 28-19 47L324 567M-57 384 253 74q14-14 35-14h273q28 0 28 28v132q0 16-13 29L292 533M-3 405 281 121q12-12 29-12h210q23 0 23 23v73q0 14-10 24L260 503" stroke="currentColor" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
-    <path d="m164 94 77 77m-93-60 77 77m241 95 83 83m-100-66 83 83" stroke="currentColor" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
-  </svg>;
-}
-
-export function Baton({ className }: { className: string }) {
-  return <svg className={className} viewBox="0 0 27 84" fill="none" aria-hidden="true">
-    <rect x="2" y="2" width="23" height="80" rx="9" fill="var(--lime)" stroke="var(--ink)" strokeWidth="2.6" />
-    <path d="M3 59h21v12H3z" fill="var(--ink)" />
-    <path d="M8 17v27" stroke="var(--paper)" strokeWidth="2" strokeLinecap="round" />
+export function PrintTrails() {
+  return <svg className="print-trails" viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true">
+    <defs><pattern id="press-dots" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><circle cx="3" cy="3" r="2.15" fill="currentColor"/></pattern></defs>
+    <path d="M223 305C396 168 607 101 1007 31v31C658 115 403 184 223 305Z" fill="url(#press-dots)" />
+    <path d="M230 343C458 230 676 172 1030 131M357 371c207-93 397-136 679-163" stroke="currentColor" strokeWidth="2" fill="none"/>
   </svg>;
 }

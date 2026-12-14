@@ -1,122 +1,129 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
-import { Court, Symbol } from "./art";
-import { games, events, steps } from "./content";
+import { Symbol } from "./art";
+import { eventTypes, type Game } from "./content";
+import { PuckShot } from "./puck-shot";
+import { GameCatalogue } from "./game-catalogue";
 
-const intro = "Hi Pogazone, I'd like to discuss games for an upcoming event.";
+const greeting = "Hi Pogazone, I'd like to enquire about games for an upcoming event.";
 
-function whatsapp(phone: string, message: string) {
+function chat(phone: string, message: string) {
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
 
 export function EventSite({ phone }: { phone: string | null }) {
-  const [activeGame, setActiveGame] = useState(games[0]);
-  const [activeEvent, setActiveEvent] = useState<string | null>(events[0].name);
-  const [game, setGame] = useState("");
+  const [selected, setSelected] = useState<Game[]>([]);
   const [occasion, setOccasion] = useState("");
+  const [openEvent, setOpenEvent] = useState<string | null>(eventTypes[0].name);
   const [draft, setDraft] = useState("");
   const [error, setError] = useState("");
+  const browseGames = useRef<HTMLAnchorElement>(null);
 
   function clearDraft() {
     setDraft("");
     setError("");
   }
 
+  function toggleGame(game: Game) {
+    setSelected(current => current.some(item => item.id === game.id)
+      ? current.filter(item => item.id !== game.id)
+      : [...current, game]);
+    clearDraft();
+  }
+
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const fields = new FormData(event.currentTarget);
-    const details = [
-      ["name", "Name"], ["company", "Company"], ["occasion", "Event type"], ["game", "Game"],
-      ["venue", "City or venue"], ["date", "Date"], ["details", "Event details"],
-    ] as const;
-    if (!String(fields.get("name") ?? "").trim() || !String(fields.get("venue") ?? "").trim()) {
-      setError("Enter your name and the city or venue.");
+    const read = (key: string) => String(fields.get(key) ?? "").trim();
+    if (!read("name") || !read("location")) {
+      setError("Enter your name and the event location.");
+      return;
+    }
+    if (!selected.length) {
+      setError("Choose at least one game from the catalogue.");
       return;
     }
 
-    const brief = [intro, "", ...details.flatMap(([key, label]) => {
-      const value = String(fields.get(key) ?? "").trim();
-      return value ? [`${label}: ${value}`] : [];
-    })].join("\n");
+    const details = [
+      greeting,
+      "",
+      `Name: ${read("name")}`,
+      ...(read("company") ? [`Company: ${read("company")}`] : []),
+      `Event type: ${occasion}`,
+      `Location: ${read("location")}`,
+      `Date: ${read("date") || "To be confirmed"}`,
+      "",
+      "Selected games:",
+      ...selected.map(game => `- ${game.name}${game.availability === "request" ? " (on request)" : ""}`),
+      ...(read("notes") ? ["", `Event notes: ${read("notes")}`] : []),
+    ];
+    const brief = details.join("\n");
     setDraft(brief);
-    if (phone) window.open(whatsapp(phone, brief), "_blank", "noopener,noreferrer");
+    setError("");
+    if (phone) window.open(chat(phone, brief), "_blank", "noopener,noreferrer");
   }
 
   return <>
-    <section className="collection" id="games" aria-labelledby="games-title">
-      <div className="shell">
-        <h2 id="games-title">Game collection</h2>
-        <div className="collection-grid">
-          <div className="game-index" role="group" aria-label="Choose a game">
-            {games.map(item => <button key={item.id} type="button" aria-pressed={activeGame.id === item.id} aria-controls="game-feature" onClick={() => setActiveGame(item)}>
-              <span>{item.name}</span><Symbol name="arrow" size={21} />
-            </button>)}
-          </div>
-          <article className={`game-feature theme-${activeGame.theme}`} id="game-feature" aria-labelledby="featured-game">
-            <div className="game-photo" key={activeGame.id}><Image src={activeGame.image} alt={activeGame.alt} fill sizes="(max-width: 720px) 92vw, 63vw" /></div>
-            <div className="game-content">
-              <div><h3 id="featured-game">{activeGame.name}</h3><p className="format">{activeGame.format}</p><p>{activeGame.description}</p></div>
-              <a className="line-link" href="#booking" onClick={() => { setGame(activeGame.name); clearDraft(); }}>Enquire about this game <Symbol name="arrow" size={18} /></a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+    <GameCatalogue selected={selected} toggleGame={toggleGame} />
+
+    <PuckShot />
 
     <section className="events" id="events" aria-labelledby="events-title">
-      <div className="shell events-grid">
-        <div className="events-info">
+      <div className="wrap events-grid">
+        <div className="event-print">
+          <Image src="/media/press-event.webp" alt="Halftone illustration of people cheering around a foosball table" fill sizes="(max-width: 820px) 90vw, 52vw" />
+        </div>
+        <div className="events-copy">
           <h2 id="events-title">Where we play</h2>
           <div className="event-list">
-            {events.map((event, index) => {
-              const open = activeEvent === event.name;
-              return <div className="event-row" key={event.name}>
-                <h3><button type="button" aria-expanded={open} aria-controls={`event-${index}`} onClick={() => setActiveEvent(open ? null : event.name)}>{event.name}<Symbol name={open ? "minus" : "plus"} size={21} /></button></h3>
-                <div className="event-details" id={`event-${index}`} hidden={!open}>
-                  <p>{event.description}</p>
-                  <a href="#booking" className="line-link" onClick={() => { setOccasion(event.name); clearDraft(); }}>Plan this event <Symbol name="arrow" size={17} /></a>
+            {eventTypes.map((item, index) => {
+              const expanded = openEvent === item.name;
+              return <div key={item.name} className="event-row">
+                <h3><button type="button" aria-expanded={expanded} aria-controls={`event-${index}`} onClick={() => setOpenEvent(expanded ? null : item.name)}>{item.name}<span><Symbol name={expanded ? "close" : "plus"} size={18} /></span></button></h3>
+                <div id={`event-${index}`} className="event-detail" hidden={!expanded}>
+                  <p>{item.copy}</p>
+                  <a href="#booking" className="ink-link" onClick={() => { setOccasion(item.name); clearDraft(); }}>Enquire for this event <Symbol name="arrow" size={17} /></a>
                 </div>
               </div>;
             })}
           </div>
         </div>
-        <div className="events-visual">
-          <Court />
-          <div className="event-photo"><Image src="/media/gathering.webp" alt="Friends gathered around a foosball table react to the game" fill sizes="(max-width: 840px) 92vw, 49vw" /></div>
-        </div>
-      </div>
-    </section>
-
-    <section className="process" id="process" aria-labelledby="process-title">
-      <div className="shell">
-        <h2 id="process-title">How to book</h2>
-        <ol className="process-list" role="list">
-          {steps.map((step, index) => <li key={step.title}><span className="process-number" aria-hidden="true">0{index + 1}</span><div><h3>{step.title}</h3><p>{step.description}</p></div></li>)}
-        </ol>
-        <a className="line-link" href="#booking">Start your enquiry <Symbol name="down" size={18} /></a>
       </div>
     </section>
 
     <section className="booking" id="booking" tabIndex={-1} aria-labelledby="booking-title">
-      <div className="shell booking-grid">
-        <div className="booking-head">
-          <h2 id="booking-title">Book <span className="keep-words">an event</span></h2>
-          {phone && <a className="line-link" href={whatsapp(phone, intro)} target="_blank" rel="noreferrer"><Symbol name="whatsapp" /> Chat on WhatsApp</a>}
+      <div className="wrap booking-grid">
+        <div className="booking-intro">
+          <h2 id="booking-title">Plan <span>your event</span></h2>
+          <p>Send us your shortlist and event details. We will check availability and confirm the setup with you.</p>
+          {phone && <a className="ink-link" target="_blank" rel="noreferrer" href={chat(phone, greeting)}><Symbol name="whatsapp" /> Chat on WhatsApp</a>}
         </div>
-        <form className="booking-form" onSubmit={submit} onChange={clearDraft}>
+        <form className="enquiry" onSubmit={submit} onChange={clearDraft}>
+          <fieldset className="full shortlist">
+            <legend>Selected games</legend>
+            {selected.length > 0 && <ul role="list">
+              {selected.map(game => <li key={game.id}><button type="button" className="selected-game" aria-label={`Remove ${game.name}`} onClick={event => {
+                const item = event.currentTarget.closest("li");
+                const sibling = item?.nextElementSibling ?? item?.previousElementSibling;
+                (sibling?.querySelector("button") ?? browseGames.current)?.focus();
+                toggleGame(game);
+              }}>{game.name}<Symbol name="close" size={16} /></button></li>)}
+            </ul>}
+            <a ref={browseGames} className="ink-link" href="#games">{selected.length ? "Browse more games" : "Choose games"} <Symbol name="arrow" size={16} /></a>
+          </fieldset>
           <label>Your name<input name="name" autoComplete="name" required maxLength={80} /></label>
           <label>Company <span>(optional)</span><input name="company" autoComplete="organization" maxLength={100} /></label>
-          <label>Event type<select name="occasion" value={occasion} onChange={event => setOccasion(event.target.value)} required><option value="">Select an event type</option>{events.map(item => <option key={item.name}>{item.name}</option>)}<option>Other</option></select></label>
-          <label>Game preference<select name="game" value={game} onChange={event => setGame(event.target.value)}><option value="">Help me choose</option>{games.map(item => <option key={item.id}>{item.name}</option>)}<option>Multiple games</option></select></label>
-          <label>City or venue<input name="venue" required maxLength={120} /></label>
-          <label>Event date <span>(optional)</span><input name="date" type="date" /></label>
-          <label className="full">Event details <span>(optional)</span><textarea name="details" maxLength={850} rows={3} placeholder="Guest count, schedule or venue requirements" /></label>
-          <div className="full"><button type="submit" className="ticket">{phone ? "Continue to WhatsApp" : "Prepare enquiry"} <Symbol name={phone ? "whatsapp" : "arrow"} size={20} /></button></div>
-          <p className="full form-status" role="status">{error || (draft && (phone ? "Send the prepared message in WhatsApp to complete your enquiry." : "Your draft is ready to copy. Direct messaging is currently unavailable."))}</p>
-          {draft && <div className="full">
-            {phone ? <a className="line-link" href={whatsapp(phone, draft)} target="_blank" rel="noreferrer">Open prepared message <Symbol name="arrow" size={18} /></a> : <label>Enquiry draft<textarea readOnly value={draft} rows={6} /></label>}
+          <label className="event-field">Event type<select name="occasion" value={occasion} onChange={event => setOccasion(event.target.value)} required><option value="">Choose an event type</option>{eventTypes.map(item => <option key={item.name}>{item.name}</option>)}<option>Other</option></select></label>
+          <label className="event-field">City or venue<input name="location" required maxLength={120} /></label>
+          <label className="event-field">Event date <span>(optional)</span><input name="date" type="date" /></label>
+          <label className="full">Event notes <span>(optional)</span><textarea name="notes" rows={3} maxLength={700} placeholder="Guest count, schedule or venue requirements" /></label>
+          <div className="full"><button type="submit" className="strike dark-strike">{phone ? "Continue to WhatsApp" : "Prepare enquiry"} <span><Symbol name={phone ? "whatsapp" : "arrow"} /></span></button></div>
+          <p className="full form-status" role="status">{error || (draft && (phone ? "Review and send the prepared message in WhatsApp." : "Direct messaging is unavailable. Your enquiry is ready to copy."))}</p>
+          {draft && <div className="full">{phone
+            ? <a className="ink-link" href={chat(phone, draft)} target="_blank" rel="noreferrer">Open prepared message <Symbol name="arrow" size={17} /></a>
+            : <label>Enquiry draft<textarea readOnly value={draft} rows={6} /></label>}
           </div>}
         </form>
       </div>

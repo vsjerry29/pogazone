@@ -1,7 +1,6 @@
 import Image from "next/image";
-import { Baton, Court, Mark, Symbol } from "./art";
+import { Mark, PrintTrails, Symbol } from "./art";
 import { EventSite } from "./event-site";
-import { Reflex } from "./reflex";
 
 export default function Home() {
   const phone = process.env.POGAZONE_WHATSAPP?.trim() || process.env.PLAYFLOOR_WHATSAPP?.trim() || "918110057884";
@@ -10,38 +9,33 @@ export default function Home() {
   return <>
     <a className="skip" href="#main">Skip to content</a>
     <header className="mast" id="top">
-      <div className="shell mast-inner">
-        <a className="wordmark" href="#top" aria-label="Pogazone home"><Mark />pogazone</a>
-        <nav aria-label="Main navigation"><a href="#games">Games</a><a href="#events">Events</a><a href="#reflex">Reflex test</a></nav>
-        <a className="ticket ticket-small" href="#booking">Book an event <Symbol name="arrow" size={17} /></a>
+      <div className="wrap mast-grid">
+        <a className="brand" href="#top" aria-label="Pogazone home"><Mark />pogazone</a>
+        <nav aria-label="Main navigation"><a href="#games">Games</a><a href="#events">Events</a><a href="#puck">Play a demo</a></nav>
+        <a className="strike mast-action" href="#booking">Book an event <span><Symbol name="arrow" size={18} /></span></a>
       </div>
     </header>
     <main id="main" tabIndex={-1}>
-      <section className="opening" aria-labelledby="opening-title">
-        <div className="shell opening-grid">
-          <h1 id="opening-title">Live event<br /> <span className="play-word">play</span></h1>
-          <div className="hero-visual">
-            <div className="hero-field"><Court /><span className="field-baseline" /></div>
-            <Baton className="hero-drop" />
-            <Image className="hero-person" src="/media/rally.webp" alt="Three players react in the middle of a game, one reaching for the dropping baton" fill sizes="(max-width: 720px) 100vw, 62vw" preload />
-          </div>
-          <div className="opening-brief">
-            <p>Physical games that bring guests together at your event.</p>
-            <div className="opening-actions">
-              <a className="ticket" href="#booking">Plan your event <Symbol name="arrow" size={20} /></a>
-              <a className="line-link" href="#games">Explore games <Symbol name="down" size={18} /></a>
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="wrap poster">
+          <h1 id="hero-title">Event gaming</h1>
+          <div className="hero-stage">
+            <PrintTrails />
+            <div className="hero-cutout"><Image src="/media/press-hero.webp" alt="Halftone illustration of two players lunging for a tabletop puck" fill sizes="(max-width: 680px) 100vw, 73vw" preload /></div>
+            <div className="hero-message">
+              <p>Interactive games for company events, festivals and private celebrations.</p>
+              <a className="strike dark-strike" href="#games">Explore the games <span><Symbol name="down" size={19} /></span></a>
             </div>
           </div>
         </div>
       </section>
-      <Reflex />
       <EventSite phone={whatsappNumber} />
     </main>
-    <footer className="end">
-      <div className="shell end-inner">
-        <a className="wordmark" href="#top" aria-label="Pogazone home"><Mark />pogazone</a>
-        <p>AI-generated artwork illustrates the games and event settings.</p>
-        <a className="line-link" href="#top">Back to top <span className="up"><Symbol name="down" size={18} /></span></a>
+    <footer className="footer">
+      <div className="wrap footer-grid">
+        <a className="brand" href="#top" aria-label="Pogazone home"><Mark />pogazone</a>
+        <p>AI-generated illustrations depict example game and event settings.</p>
+        <a className="ink-link" href="#top">Back to top <Symbol name="down" size={17} /></a>
       </div>
     </footer>
   </>;
