@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Symbol } from "./art";
 import { catalogue, type Game } from "./content";
 import { gamePhotos } from "./game-photos";
 
-const primaryCategory = Math.max(0, catalogue.findIndex(item => item.games.some(game => game.availability === "primary")));
+const primaryCategory = Math.max(0, catalogue.findIndex(item => item.id === "trending"));
 
 type Frame = { current: Game; previous: Game | null };
 
@@ -43,7 +44,7 @@ function GamePhoto({ game }: { game: Game }) {
         return <div key={item.id} className={current ? "exhibit-frame current-frame" : "exhibit-frame"} aria-hidden={!current}>
           {asset
             ? <Image src={asset.src} alt={current ? asset.alt : ""} fill unoptimized />
-            : <div className="exhibit-unavailable"><p>{item.name}</p><span>Reference photo unavailable</span></div>}
+            : <div className="exhibit-unavailable"><p>{item.name}</p><span>Ask us for setup details</span></div>}
         </div>;
       })}
     </div>
@@ -94,8 +95,8 @@ export function GameCatalogue({ selected, toggleGame }: {
 
   return <section className="catalogue" id="games" aria-labelledby="games-title">
     <div className="wrap">
-      <h2 id="games-title">Game catalogue</h2>
-      <div className="game-tabs" role="tablist" aria-label="Game categories">
+      <h2 id="games-title">Games &amp; stalls</h2>
+      <div className="game-tabs" role="tablist" aria-label="Activity categories">
         {catalogue.map((item, index) => <button key={item.id} ref={node => { tabs.current[index] = node; }} id={`tab-${item.id}`} role="tab" type="button" aria-selected={category === index}
           aria-controls={`panel-${item.id}`} tabIndex={category === index ? 0 : -1} onClick={() => selectCategory(index)} onKeyDown={event => switchWithKeys(event, index)}>{item.name}</button>)}
       </div>
@@ -109,20 +110,21 @@ export function GameCatalogue({ selected, toggleGame }: {
               <button className="preview-game" type="button" aria-pressed={preview.id === game.id}
                 onPointerMove={event => { if (event.pointerType === "mouse" && preview.id !== game.id) setPreview(game); }}
                 onFocus={event => { if (event.currentTarget.matches(":focus-visible")) setPreview(game); }}
-                onClick={event => openPreview(game, event.detail > 0)}>{game.name}</button>
+                onClick={event => openPreview(game, event.detail > 0)}>{game.name}{game.availability === "request" && <span className="catalogue-request">On request</span>}</button>
               <button className="shortlist-game" type="button" aria-label={`Shortlist ${game.name}`} aria-pressed={checked}
                 onClick={() => toggleGame(game)}><Symbol name={checked ? "check" : "plus"} size={20} /></button>
             </li>;
           })}
           </ul>
-          {category === index && <div className="game-details"><p>{preview.description}</p></div>}
+          {category === index && <div className="game-details"><p>{preview.description}</p>{preview.path && <Link className="ink-link" href={preview.path}>View details <Symbol name="arrow" size={16}/></Link>}</div>}
         </div>
       </div>)}
-      <p className="catalogue-note">Catch the Baton and Foosball are our main offerings. Board games are available on request. All bookings are subject to availability confirmation. Catalogue images illustrate example setups.</p>
+      <div className="catalogue-links"><Link className="ink-link" href="/games">All game rentals <Symbol name="arrow" size={16}/></Link><Link className="ink-link" href="/stalls">All live stalls <Symbol name="arrow" size={16}/></Link></div><p className="catalogue-note">Catch the Baton, Foosball, live fridge magnets and mehendi are our core event offerings. Activities marked On request need sourcing and availability confirmation. Images show example setups.</p>
       <div className="selection-bar">
-        <p aria-live="polite">{selected.length === 1 ? "1 game shortlisted" : `${selected.length} games shortlisted`}</p>
+        <p aria-live="polite">{selected.length === 1 ? "1 activity shortlisted" : `${selected.length} activities shortlisted`}</p>
         <a className="strike" href="#booking">Plan your event <span><Symbol name="arrow" size={20} /></span></a>
       </div>
     </div>
   </section>;
 }
+
