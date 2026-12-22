@@ -1,0 +1,69 @@
+import { catalogue } from "./content";
+import { gamePhotos } from "./game-photos";
+
+export type Photo = { src: string; alt: string; position?: string };
+export type Experience = { id: string; name: string; copy: string; category: string; service: "game-rentals" | "live-stalls"; availability: "primary" | "request"; photo: Photo; detail: string };
+
+export const photos = {
+  hero: { src: "/media/editorial-play.webp", alt: "Two guests share a lively moment over a foosball table", position: "57% 45%" },
+  mehendi: { src: "/media/editorial-mehendi.webp", alt: "A mehendi artist applies a floral design to a guest's palm", position: "55% 49%" },
+  magnets: { src: "/media/editorial-magnets.webp", alt: "Hands arrange photo keepsakes on a live magnet-making worktop" },
+  social: { src: "/media/editorial-social.webp", alt: "Guests gather around a wooden tabletop game at an indoor social" },
+  courtyard: { src: "/media/editorial-courtyard.webp", alt: "Wedding guests play carrom in a sunlit courtyard", position: "50% 55%" },
+  machine: { src: "/media/editorial-machine.webp", alt: "Illustrative foosball table in a sunlit venue" },
+  baton: { src: "/media/machine-baton.webp", alt: "Illustrative full view of a freestanding baton-drop game" },
+  foosball: { src: "/media/machine-foosball.webp", alt: "Illustrative full view of a foosball table" },
+} satisfies Record<string, Photo>;
+
+const gameDetails: Record<string, string> = {
+  baton: "A player steps up to the drop zone and reacts as batons release. Run individual turns, or compare catches to see who takes the round.",
+  foosball: "Players control rows of figures with the side handles. Set up a quick head-to-head or play doubles for a team challenge.",
+  "sling-puck": "Each side uses an elastic band to send pucks through the same narrow gate. The first player to clear their side wins.",
+  carrom: "Players flick a striker across the board, aiming to pocket their coins in the corners.",
+  jenga: "Take turns sliding a block out and restacking it on top. The challenge gets tighter with each move.",
+  "connect-four": "Two players take turns dropping discs. Build a line of four while blocking your opponent's next move.",
+  runner: "A TV shows the game and a camera tracks the player. Move side to side and jump to avoid obstacles. Confirm the playable space with us when enquiring.",
+};
+
+export const experiences: Experience[] = [
+  ...[...catalogue].reverse().flatMap(category => category.games.map(game => ({
+    id: game.id, name: game.name, copy: game.description, category: category.name, service: "game-rentals" as const, availability: game.availability,
+    photo: gamePhotos[game.id]!, detail: gameDetails[game.id],
+  }))),
+  { id: "fridge-magnets", name: "Fridge Magnets", copy: "Turn a photo or a design into a keepsake guests can take home.", category: "Keepsakes", service: "live-stalls", availability: "request", photo: photos.magnets, detail: "Guests stop at a live station to choose or personalise a design. Tell us about the event theme and what you would like guests to take home." },
+  { id: "mehendi", name: "Mehendi", copy: "A live henna station with designs applied by hand.", category: "Artistry", service: "live-stalls", availability: "request", photo: photos.mehendi, detail: "Guests can choose a design and sit with an artist as it is applied. Share your preferred style and guest count so we can discuss the format and queue." },
+];
+
+export const experienceUrl = (item: Experience) => "/" + item.service + "/" + item.id;
+export const availabilityLabel = (item: Experience) => item.availability === "primary" ? "Core game" : "On request";
+export function getExperience(id: string) { return experiences.find(item => item.id === id)!; }
+
+export const machines = [
+  { id: "catch-the-baton", name: "Catch the Baton", game: "baton", photo: photos.baton, copy: "A freestanding reaction game that puts timing and hand-eye coordination to the test.", operation: "An overhead unit releases batons for a player to catch inside the play area." },
+  { id: "foosball", name: "Foosball", game: "foosball", photo: photos.foosball, copy: "A physical table-football game for head-to-head matches and doubles.", operation: "Side rods move the figures across the pitch and rotate to strike the ball." },
+];
+
+export const services = [
+  { id: "game-rentals", name: "Game Rentals", copy: "Quick rounds, head-to-head matches and team tournaments.", photo: getExperience("sling-puck").photo },
+  { id: "live-stalls", name: "Live Stalls", copy: "Hands-on stations where guests can make something or take a moment.", photo: photos.magnets },
+  { id: "machine-sales", name: "Machine Sales", copy: "Bring a permanent play station to your venue.", photo: photos.machine },
+] as const;
+
+export const occasions = [
+  { id: "corporate-events", name: "Corporate events", copy: "Short, shareable rounds for offsites, socials and team get-togethers.", advice: "Place a quick-play station near the break area, or schedule a foosball doubles tournament once the main programme ends.", photo: photos.social, picks: ["foosball", "baton", "fridge-magnets"] },
+  { id: "weddings", name: "Weddings", copy: "Give both sides a reason to meet between ceremonies.", advice: "Pair one drop-in game with a quieter keepsake or mehendi station so guests can take part at their own pace.", photo: photos.courtyard, picks: ["mehendi", "fridge-magnets", "foosball"] },
+  { id: "college-festivals", name: "College festivals", copy: "Walk-up challenges that keep the crowd moving between acts.", advice: "Use quick individual turns to keep a busy queue moving, with a separate head-to-head table for longer rounds.", photo: getExperience("foosball").photo, picks: ["baton", "foosball", "sling-puck"] },
+  { id: "exhibitions", name: "Exhibitions", copy: "Give people a hands-on reason to stop at your stand.", advice: "Tell us about your stand footprint and visitor flow. Short turns and a clear waiting area work well when people are moving between stands.", photo: getExperience("runner").photo, picks: ["baton", "runner", "fridge-magnets"] },
+  { id: "birthdays", name: "Birthdays", copy: "Drop-in play and keepsakes for a guest list with mixed ages.", advice: "Match the games to your guest age range and the space at your venue. A tabletop station can run alongside the main activity.", photo: getExperience("jenga").photo, picks: ["jenga", "connect-four", "fridge-magnets"] },
+  { id: "private-celebrations", name: "Private celebrations", copy: "A few friendly rounds, or a full activity area for your party.", advice: "Set aside one spot for friendly competition and another for an activity guests can join at their own pace.", photo: getExperience("carrom").photo, picks: ["carrom", "foosball", "mehendi"] },
+];
+
+export const galleryItems = [
+  { name: "Carrom at a wedding", photo: photos.courtyard },
+  { name: "Live mehendi", photo: photos.mehendi },
+  { name: "Catch the Baton", photo: getExperience("baton").photo },
+  { name: "Fridge magnets", photo: photos.magnets },
+  { name: "Connect Four", photo: getExperience("connect-four").photo },
+];
+
+export const routePaths = ["/", "/events", "/play", ...services.map(item => "/" + item.id), ...experiences.map(experienceUrl), ...machines.map(item => "/machine-sales/" + item.id), ...occasions.map(item => "/events/" + item.id)];

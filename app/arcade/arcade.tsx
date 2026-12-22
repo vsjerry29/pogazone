@@ -8,6 +8,7 @@ import { SlingPuck } from "./sling-puck";
 import { Runner } from "./runner";
 import { PuckShot } from "../puck-shot";
 import "./reflex.css";
+import "./puck.css";
 import "./arcade.css";
 
 const games = [
@@ -34,7 +35,7 @@ export function Arcade() {
 
   return <section className="arcade" id="puck" aria-labelledby="arcade-title">
     <div className="wrap">
-      <h2 id="arcade-title">Play a Demo</h2>
+      <h2 id="arcade-title" className="sr-only">Arcade games</h2>
       <div className="arcade-tabs" role="tablist" aria-label="Demo games">
         {games.map((game, index) => <button key={game.id} id={`arcade-tab-${game.id}`} ref={element => { tabs.current[index] = element; }}
           type="button" role="tab" aria-selected={selected === index} aria-controls={`arcade-${game.id}`}

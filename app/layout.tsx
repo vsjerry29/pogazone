@@ -1,22 +1,21 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Footer } from "./ui";
+import { Header } from "./header";
+import { FloatingWhatsApp, PlanningProvider } from "./planning";
+import { siteUrl, whatsappLink } from "./site-config";
 import "./styles.css";
+import "./refinements.css";
 
-const display = localFont({ src: "./fonts/anybody.woff2", weight: "700 900", variable: "--display", display: "swap" });
-const body = localFont({ src: "./fonts/hanken.woff2", weight: "400 800", variable: "--body", display: "swap" });
-
-const origin = process.env.POGAZONE_SITE_URL || process.env.PLAYFLOOR_SITE_URL;
-const title = "Pogazone | Interactive Event Gaming";
-const description = "Bring Catch the Baton and Foosball to your event, with board games and TV-based motion games on request.";
+const display = localFont({ src: "../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2", weight: "300 700", variable: "--display", display: "swap" });
+const body = localFont({ src: "../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2", weight: "200 800", variable: "--body", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: origin ? new URL(origin) : undefined,
-  title,
-  description,
-  alternates: origin ? { canonical: "/" } : undefined,
-  openGraph: { title, description, type: "website", images: origin ? ["/media/press-event.webp"] : undefined },
+  metadataBase: new URL(siteUrl),
+  title: { default: "Pogazone | Event Games, Live Stalls & Machine Sales", template: "%s | Pogazone" },
+  description: "Bring hands-on games and live experience stalls to corporate events, festivals, exhibitions and celebrations across India.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" className={`${display.variable} ${body.variable}`}><body>{children}</body></html>;
+  return <html lang="en-IN" className={display.variable + " " + body.variable}><body><PlanningProvider><a className="skip" href="#main">Skip to content</a><Header />{children}<Footer /><FloatingWhatsApp href={whatsappLink("Hello Pogazone! I’d like to enquire about an upcoming event.")} /></PlanningProvider></body></html>;
 }

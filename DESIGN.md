@@ -1,37 +1,21 @@
-# Pogazone — Tournament press
+# Pogazone
 
-## Direction
+## Creative direction
 
-The event planner needs to understand the range, know which games need sourcing and assemble a shortlist without leaving the page. The audience plays together in the same room. Keep the energy close to the physical marks of play: a line of travel, the ring of a scoring zone and the dry black dots of a printed action shot.
+Three approaches were considered. A tournament broadside would foreground speed and competition but gives live stalls little room. A gallery of equipment would make comparison obvious but underplays what happens when guests arrive. The selected event programme starts with people in action, then uses a photographic service index, a changing editorial feature, and a practical event worksheet.
 
-Three directions were considered:
+Cappen and Metalab inform the way motion points to the next action. Broadwick and Amplify inform image-led sequencing and close crops. Magik Touch and Notra suggest separating event context from the service index. RS Barcelona informs the visual separation of the machine from its setting. All site graphics and compositions are original.
 
-| Concept | Composition and behaviour | Evaluation |
-| --- | --- | --- |
-| Tournament press | A yellow campaign sheet, a headline across the paper, a duotone action cutout and a dark catalogue with a changing illustrated plate. Round launch buttons and punched-outline selections. | Selected. Human, tactile and scalable. The wide headline reflows above the artwork on phones. |
-| Recreation manual | Technical rules diagrams and condensed sans on black, with flip-through foldouts. | Good at explaining rules, too equipment-led for a brand introduction. |
-| Moving scoreboard | Full-width numerical motion, black field and yellow live-state typography. | Energetic, but it leans toward esports and puts motion ahead of the enquiry. |
+## Type
 
-The Sugar Coated Cult uses meaningful scale changes, distinct visual chapters, tactile print treatment, a skippable intro and a phone-specific navigation band. Pogazone opens directly on a yellow poster, uses abstracted equipment plates drawn for the catalogue and makes motion answer the viewer through a puck shot. [Live reference](https://thesugarcoatedcult.com/) · [Nike visual centre](https://makelike.com/pages/projects/nike-sp-26-visual-center)
+Space Grotesk (Google Fonts, Florian Karsten's foundry and Typewolf) leads headings and numeric readouts. It holds tightly at large scales and stays recognisable in short labels such as “Live Stalls.” Manrope (Google Fonts and the Manrope project) preserves legibility in long planner values, date context and descriptions. Switzer (Fontshare) and Archivo (Google Fonts; editorial references at Fonts In Use) were considered. Switzer is a credible utility face, while Archivo is more compact across long listings. The Space Grotesk and Manrope pairing supports the exact brief and separates expressive headings from longer functional content. Local Latin variable WOFF2 assets are distributed under SIL OFL and loaded with swap.
 
-## Typography
+## Visual system
 
-- **Anybody variable**, weight 900 with a narrow-to-wide width axis. “Event gaming” reads as a broad band; “Game catalogue” and “Plan your event” hold their silhouette when condensed at smaller sizes. Selected for titles and wordmark. [Google Fonts](https://fonts.google.com/specimen/Anybody) · [Etcetera Type Co.](https://etceteratype.co/pages/anybody)
-- **Hanken Grotesk variable**, weights 400–800. Clear long catalogue labels including “Motion-controlled runner games” and a strong 750 for key UI. Selected for interface and body. [Google Fonts](https://fonts.google.com/specimen/Hanken+Grotesk) · [Hanken OFL repository](https://github.com/marcologous/hanken-grotesk) · [Typewolf, HK Grotesk](https://www.typewolf.com/hk-grotesk)
-- **Clash Display** from Fontshare has distinctive cuts, though the long capitals fight the halftone outlines. **Big Shoulders** gives a strong vertical voice but brings the title composition too close to the reference. [Fontshare](https://www.fontshare.com/fonts/clash-display) · [XO’s Big Shoulders](https://fonts.adobe.com/fonts/big-shoulders-variable) · [Fonts In Use archive](https://fontsinuse.com/search?terms=sports+posters)
+Warm ivory #F5F2E9 is the default page surface. Charcoal #171917 handles editorial type and the experience feature. Yellow #F5CD39 signals action and immediate interaction feedback. Forest #3D5140 carries the final enquiry and live-stalls accents. Display leading sits near 0.95 with clear hierarchy, balanced wraps and bounded fluid type. Body stays near 1.6 leading. Spacing builds from an eight-pixel rhythm with fluid gutters.
 
-Both selected faces are self-hosted Latin variable WOFF2 under SIL OFL, with swap and Next preload.
+The booking control has a folded tail. Arrow discs appear where they communicate movement, with squared editorial dividers for category and programme navigation. Native controls retain visible focus and a 44-pixel touch target. The arcade retains its own surface and existing mechanics.
 
-## Tokens and interactions
+The lead uses one large, people-first crop. Service blocks alternate image weight. Featured experiences dissolve between images as each chapter enters the reading area on desktop. On mobile, a native swipe rail gives each experience its own image and a glimpse of the next. Asymmetric event panels use full-image links and descriptive captions. Arcangel’s image-led catalogue, Poppyseed Events’ photo pacing and RS Barcelona’s product staging informed the proportions and breathing room. Motion avoids hiding content at rest and honours reduced motion. Generated photography is labelled as illustrative.
 
-Ink #10100e, yellow #ffdc18, stock #f4f0e4, light ink #bcb8aa. Base rhythm of eight pixels and fluid outer gutters. Yellow carries the poster, catalogue plate and enquiry ticket. Off-white carries the playable table. Black anchors the index and events. Use chamfered tabs, physical play-disc actions and punched selection marks. Halftone only appears inside the artwork and printed equipment plates. Let the press blade transition from the opening into the catalogue. A puck target has a centre and scoring rings; precision rather than reaction speed is the mechanic. Category changes use a brief plate settle. The puck translates on release and reduced motion shows the landing immediately.
-
-## Photographic catalogue
-
-Three crops were considered: a full-bleed contact sheet, a cutout-only equipment plate, and a single indexed exhibit with a yellow mount. The single exhibit lets the game list breathe and gives the preview a deliberate editorial sequence. Landscape photographs fill the mount. Taller references are framed whole against a yellow halftone mat, which keeps equipment visible without digitally inventing its outline. Photography receives a restrained, consistent grade and local WebP encoding.
-
-The catalogue displays original generated example setups. Attribution-required photography was replaced. Image provenance lives in the private, ignored project record. Trending Games opens first to foreground the core offerings. The original type and colour tokens carry through. The photo crossfade waits for the incoming local asset and resolves immediately under reduced motion. Game names control the gallery. The separate circular controls change the shortlist.
-
-## Mini-arcade
-
-We compared a cabinet grid, a long scroll of individual surfaces and a single playable station with a tab rail. The station keeps attention on one action, and the game labels stay legible at phone size. The case uses site paper, black rules and yellow playing fields. Each game adapts a physical action using original procedural artwork. Motion indicates a drop, launch, save, lane change or jump. The active game loop ends on switching, and the runner can be paused. Reduced motion removes ornamental transitions and keeps the cues essential to play.
+The event builder uses four short steps and keeps its shortlist alongside the current task. The supplied Pogazone artwork sits on charcoal at the site edges. The floating messaging link uses Meta’s official WhatsApp glyph.

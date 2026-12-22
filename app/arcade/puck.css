@@ -1,0 +1,24 @@
+  .play-grid { display: grid; grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr); gap: clamp(1.6rem, 4.2vw, 4.7rem); align-items: center; }
+  .play h2 { font-size: clamp(3.1rem, 6.8vw, 7.15rem); }
+  .play-copy p { max-width: 27ch; font-size: 1.11rem; margin-top: 1.05rem; }
+  .puck-table { border: 2px solid var(--ink); padding: .55rem; }
+  .puck-lane { position: relative; height: clamp(125px, 16vw, 220px); overflow: hidden; background: var(--yellow); border: 2px solid var(--ink); }
+  .puck-track { position: absolute; inset: 0 10%; }
+  .puck-track::before { content: ""; position: absolute; inset: calc(50% - 1px) 0 auto; border-top: 2px dashed #76620a; }
+  .puck-target { width: clamp(63px, 9vw, 130px); aspect-ratio: 1; position: absolute; top: 50%; translate: -50% -50%; border: 2px solid var(--ink); border-radius: 50%; background: var(--yellow); }
+  .puck-target::before, .puck-target::after { position: absolute; content: ""; border: 2px solid var(--ink); border-radius: 50%; inset: 18%; }
+  .puck-target::after { inset: 34%; background: var(--paper); }
+  .puck-target[data-hit="true"] { outline: 4px double var(--ink); outline-offset: 5px; }
+  .puck-travel { position: absolute; inset: 0; transform: translateX(var(--travel)); pointer-events: none; }
+  .puck-travel[data-shot="true"] { transition: transform 680ms cubic-bezier(.12,.72,.25,1); }
+  .puck-travel span { position: absolute; top: 50%; translate: -50% -50%; width: clamp(21px, 3.4vw, 44px); aspect-ratio: 1; border-radius: 50%; background: var(--ink); box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 4px var(--paper); }
+  .puck-hash { position: absolute; top: 12%; bottom: 12%; border-left: 2px solid var(--ink); pointer-events: none; }
+  .hash-a { left: 8%; }.hash-b { right: 8%; }
+  .puck-console { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: .45rem 1.4rem; padding: .85rem .75rem .3rem; }
+  .power { min-width: 0; }
+  .power > div { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; font-weight: 770; }
+  .power output { font-variant-numeric: tabular-nums; }
+  .power input { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--ink); cursor: ew-resize; }
+  .power input:disabled { cursor: default; }
+  .puck-result { grid-column: 1 / -1; min-height: 1.55em; font-weight: 750; }
+@media (max-width: 750px) { .play-grid { grid-template-columns: 1fr; } .puck-console { gap: .35rem .55rem; padding-inline: .15rem; } }

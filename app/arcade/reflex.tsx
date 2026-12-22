@@ -55,7 +55,7 @@ export function Reflex({ active }: { active: boolean }) {
       <div className="reflex-copy">
         <h3 className="arcade-game-title">Test your<br /> reflexes</h3>
         <p>Start a round, then press the pad as soon as it says <strong>Catch!</strong> Tap it or use Enter or Space.</p>
-        <a href="#games" className="ink-link">See the physical games <Symbol name="down" size={19} /></a>
+        <a href="/game-rentals" className="ink-link">See the physical games <Symbol name="down" size={19} /></a>
       </div>
       <div className="reaction-board" data-phase={phase}>
         <div className="reaction-lane" aria-hidden="true"><span className="baton" /></div>

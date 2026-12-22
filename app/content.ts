@@ -31,11 +31,3 @@ export const catalogue: readonly [Category, ...Category[]] = [
     ],
   },
 ];
-
-export const eventTypes = [
-  { name: "Corporate gatherings", copy: "Give colleagues a shared challenge between sessions or a team tournament at the evening social." },
-  { name: "College festivals", copy: "Run quick rounds between acts or let players work their way through an all-day competition." },
-  { name: "Exhibitions", copy: "Give visitors a reason to stop at your stand, with short rounds designed for a busy show floor." },
-  { name: "Weddings", copy: "Give guests from both sides a reason to mingle between ceremonies or during the reception." },
-  { name: "Private parties", copy: "Set up casual drop-in play or build a friendly tournament into the party." },
-] as const;
