@@ -250,3 +250,100 @@
     .game-tabs button[aria-selected="true"] { outline: 2px solid Highlight; }
   }
 }
+
+
+@layer site {
+  .expanded-mast { grid-template-columns: auto 1fr auto; column-gap: clamp(.7rem, 2.2vw, 2.5rem); }
+  .expanded-mast nav { justify-content: center; gap: clamp(.6rem, 1.75vw, 1.8rem); flex-wrap: wrap; }
+  .expanded-mast nav a { white-space: nowrap; }
+  .hero h1 { font-size: clamp(3.3rem, 10.2vw, 12rem); }
+  .hero-message .strike { display: flex; }
+  .commerce-section { padding-block: var(--section); }
+  .paper-section { background: var(--paper); color: var(--ink); --focus: var(--ink); }
+  .live-section { border-bottom: 1px solid var(--on-ink); }
+  .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1.4rem; margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+  .section-heading > div { min-width: 0; }
+  .section-heading h2 { font-size: clamp(2.6rem, 5.4vw, 6rem); }
+  .section-heading p { margin-top: .9rem; max-width: 49ch; font-size: 1.08rem; }
+  .section-heading > a { flex-shrink: 0; }
+  .offer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(1rem, 2.4vw, 2.5rem); row-gap: 2rem; align-items: stretch; }
+  .machine-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .offer-card { min-width: 0; display: flex; flex-direction: column; border-top: 1px solid currentColor; padding-top: .7rem; }
+  .offer-card-copy { display: flex; flex-direction: column; align-items: start; height: 100%; gap: .6rem; padding: .9rem 0 .1rem; }
+  .offer-card-copy h3 { font: 850 clamp(1.3rem, 2.4vw, 2.25rem)/1.03 var(--display), sans-serif; letter-spacing: -.025em; }
+  .offer-card-copy h3 a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .offer-card-copy p { font-size: 1rem; }
+  .offer-card-copy .ink-link { margin-top: auto; }
+  .offer-card .offer-image { aspect-ratio: 1.55; }
+  .offer-image { position: relative; aspect-ratio: 1.35; overflow: hidden; isolation: isolate; background: var(--yellow); clip-path: polygon(0 0, 100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%); }
+  .offer-image img { object-fit: cover; transition: transform 250ms var(--ease); }
+  .offer-card a:hover img { transform: scale(1.035); }
+  .offer-figure { margin: 0; min-width: 0; }
+  .offer-figure figcaption { font-size: .84rem; margin-top: .55rem; line-height: 1.45; }
+  .request-label { display: block; width: fit-content; font-size: .82rem !important; text-transform: uppercase; letter-spacing: .045em; font-weight: 750; border-bottom: 1px solid currentColor; padding-bottom: .15rem; }
+  .route-hero { background: var(--yellow); color: var(--ink); --focus: var(--ink); padding-block: 1.25rem clamp(2.5rem, 5.5vw, 5.5rem); }
+  .crumbs { display: flex; flex-wrap: wrap; gap: .3rem .7rem; align-items: center; margin-bottom: clamp(1.2rem, 3vw, 2.7rem); font-size: .9rem; font-weight: 650; }
+  .crumbs a { text-decoration: underline; text-underline-offset: .25em; }
+  .route-hero h1 { font-size: clamp(2.75rem, 6.4vw, 7.4rem); max-width: 19ch; overflow-wrap: break-word; }
+  .route-hero p { margin-top: 1.2rem; font-size: clamp(1.05rem, 1.5vw, 1.32rem); max-width: 59ch; font-weight: 600; }
+  .route-hero .request-label { margin: 0 0 1rem; }
+  .detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(1.7rem, 4vw, 4.5rem); align-items: center; }
+  .detail-grid.no-image { grid-template-columns: 1fr; }
+  .detail-grid .strike { margin-top: 1.1rem; }
+  .detail-information { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 4vw, 5rem); }
+  .detail-information h2 { font-size: clamp(2rem, 3.6vw, 4.1rem); margin-bottom: 1.3rem; }
+  .detail-list { display: grid; list-style: none; padding: 0; }
+  .detail-list li { padding-block: .85rem; border-top: 1px solid var(--on-ink); line-height: 1.5; }
+  .detail-information p { margin-bottom: .75rem; }
+  .coverage-note { color: var(--mute); margin-top: 2rem; }
+  .route-cta { padding-block: clamp(2.5rem, 5vw, 5rem); background: var(--yellow); color: var(--ink); --focus: var(--ink); }
+  .route-cta p { margin-block: 1rem; }
+  .expanded-footer { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 2rem; padding-block: 2rem 2.5rem; }
+  .expanded-footer p { color: var(--mute); font-size: .9rem; margin-top: .65rem; }
+  .expanded-footer nav { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem 1.2rem; align-content: center; }
+  .expanded-footer nav a { min-height: 44px; display: flex; align-items: center; font-weight: 700; }
+  .expanded-footer nav a:hover { color: var(--yellow); }
+  @media (max-width: 1020px) {
+    .expanded-mast { grid-template-columns: 1fr auto; row-gap: .3rem; padding-block: .45rem; }
+    .expanded-mast nav { grid-area: 2 / 1 / 3 / -1; justify-content: start; gap: .3rem 1.1rem; }
+    .expanded-mast .mast-action { grid-area: 1 / 2; }
+    .offer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .expanded-mast nav { gap: 0 .85rem; }
+    .expanded-mast nav a { font-size: .85rem; }
+    .hero h1 { font-size: clamp(3.35rem, 14vw, 6rem); }
+    .hero-message .strike { display: inline-flex; margin-right: .8rem; }
+    .section-heading { align-items: start; flex-direction: column; gap: .75rem; }
+    .offer-grid, .detail-grid, .detail-information, .expanded-footer { grid-template-columns: 1fr; }
+    .offer-card-copy { padding-top: .7rem; }
+    .expanded-footer { gap: 1rem; }
+  }
+}
+
+@layer site {
+  .game-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .catalogue-request { display: block; font: 650 .75rem/1.25 var(--body), sans-serif; margin-top: .28rem; color: var(--mute); }
+  .game-details .ink-link { color: var(--yellow); }
+  .catalogue-links { display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; margin-top: 1rem; }
+  .event-more { margin-left: .9rem; }
+  @media (max-width: 680px) {
+    .game-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .event-more { margin-left: 0; display: flex; }
+  }
+}
+
+@layer site {
+  .hero .expanded-hero-title { font-size: clamp(3rem, 7.25vw, 8.5rem); line-height: .95; }
+  .card-photo-caption { display: block; font-size: .78rem; margin-top: .35rem; line-height: 1.4; }
+  @media (max-width: 680px) {
+    .hero .expanded-hero-title { font-size: clamp(2.65rem, 10.6vw, 4.5rem); }
+  }
+}
+
+@layer site {
+  @media (max-width: 680px) {
+    .expanded-mast nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 .5rem; }
+    .expanded-mast nav a { min-height: 39px; }
+  }
+}
