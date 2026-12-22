@@ -45,11 +45,12 @@ export function Header() {
           <div className="drop-nav" id="experience-nav" data-open={open === "experiences"} inert={open !== "experiences"} aria-hidden={open !== "experiences"}>{services.filter(service => service.id !== "machine-sales").map(service => <Link key={service.id} href={"/" + service.id} aria-current={pathname === "/" + service.id ? "page" : undefined} onClick={close}>{service.name}</Link>)}</div>
         </div>
         <Link className="nav-link" href="/events" aria-current={pathname.startsWith("/events") ? "page" : undefined}>Events</Link>
+        <Link className="nav-link" href="/play" aria-current={pathname === "/play" ? "page" : undefined}>Play a Demo</Link>
         <Link className="nav-link" href="/machine-sales" aria-current={pathname.startsWith("/machine-sales") ? "page" : undefined}>Machine Sales</Link>
       </nav>
       <div className="header-actions" onClick={close}><PlanLink /></div>
       <button ref={menuButton} className="disc menu-toggle" aria-label={open === "mobile" ? "Close menu" : "Open menu"} aria-expanded={open === "mobile"} aria-controls="mobile-nav" type="button" onClick={() => setOpen(open === "mobile" ? null : "mobile")}>{open === "mobile" ? <Symbol name="close" /> : <span aria-hidden="true"><i /><i /></span>}</button>
     </div>
-    <nav className="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" data-open={open === "mobile"} inert={open !== "mobile"} aria-hidden={open !== "mobile"}>{services.filter(service => service.id !== "machine-sales").map(service => <Link key={service.id} href={"/" + service.id} aria-current={pathname === "/" + service.id ? "page" : undefined} onClick={close}>{service.name}</Link>)}<Link href="/events" aria-current={pathname === "/events" ? "page" : undefined} onClick={close}>Events</Link><Link href="/machine-sales" aria-current={pathname.startsWith("/machine-sales") ? "page" : undefined} onClick={close}>Machine Sales</Link></nav>
+    <nav className="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" data-open={open === "mobile"} inert={open !== "mobile"} aria-hidden={open !== "mobile"}>{services.filter(service => service.id !== "machine-sales").map(service => <Link key={service.id} href={"/" + service.id} aria-current={pathname === "/" + service.id ? "page" : undefined} onClick={close}>{service.name}</Link>)}<Link href="/events" aria-current={pathname === "/events" ? "page" : undefined} onClick={close}>Events</Link><Link href="/play" aria-current={pathname === "/play" ? "page" : undefined} onClick={close}>Play a Demo</Link><Link href="/machine-sales" aria-current={pathname.startsWith("/machine-sales") ? "page" : undefined} onClick={close}>Machine Sales</Link></nav>
   </header>;
 }
