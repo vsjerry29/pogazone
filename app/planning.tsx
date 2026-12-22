@@ -41,13 +41,13 @@ export function PlanningProvider({ children }: { children: ReactNode }) {
 
 export function usePlan() { return useContext(Planning)!; }
 
-export function AddExperience({ id, compact = false }: { id: string; compact?: boolean }) {
+export function AddExperience({ id, compact = false, secondary = false }: { id: string; compact?: boolean; secondary?: boolean }) {
   const { plan, toggle } = usePlan();
   const selected = plan.ids.includes(id);
   const name = getExperience(id).name;
   const text = selected ? "Added to event" : "Add to event";
   const label = compact ? (selected ? "Remove " + name + " from event" : "Add " + name + " to event") : text + ": " + name;
-  return <button type="button" className={compact ? "disc add-disc" : "fold"} aria-label={label} aria-pressed={selected} onClick={() => toggle(id)}>
+  return <button type="button" className={compact ? "disc add-disc" : secondary ? "ink-link" : "fold"} aria-label={label} aria-pressed={selected} onClick={() => toggle(id)}>
     {!compact && text} <Symbol name={selected ? "check" : "plus"} size={19} />
   </button>;
 }
@@ -66,13 +66,21 @@ export function trackEnquiry(kind: string, count = 0) {
   window.dispatchEvent(new CustomEvent("pogazone:enquiry", { detail: { kind, count, channel: "whatsapp" } }));
 }
 
-export function WhatsAppAction({ href, kind, children }: { href: string | null; kind: string; children: ReactNode }) {
-  return href ? <a className="fold" href={href} target="_blank" rel="noopener noreferrer" onClick={() => trackEnquiry(kind)}>{children}</a> : <p>WhatsApp is currently unavailable.</p>;
+export function WhatsAppAction({ href, kind, children, secondary = false }: { href: string | null; kind: string; children: ReactNode; secondary?: boolean }) {
+  return href ? <a className={secondary ? "ink-link" : "fold"} href={href} target="_blank" rel="noopener noreferrer" onClick={() => trackEnquiry(kind)}>{children}</a> : <p>WhatsApp is currently unavailable.</p>;
 }
 
 export function FloatingWhatsApp({ href }: { href: string | null }) {
   const pathname = usePathname();
   const [visibleEnquiryPath, setVisibleEnquiryPath] = useState<string | null>(null);
+  const [visibleHero, setVisibleHero] = useState(false);
+  useEffect(() => {
+    const hero = pathname === "/" ? document.querySelector(".playground-hero") : null;
+    if (!hero) { setVisibleHero(false); return; }
+    const observer = new IntersectionObserver(([entry]) => setVisibleHero(entry.isIntersecting), { threshold: .1 });
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, [pathname]);
   useEffect(() => {
     const enquiry = document.querySelector("#booking, #enquire");
     if (!enquiry) return;
@@ -81,5 +89,5 @@ export function FloatingWhatsApp({ href }: { href: string | null }) {
     return () => observer.disconnect();
   }, [pathname]);
 
-  return href && <a className="floating-whatsapp" data-enquiry-visible={pathname === visibleEnquiryPath} href={href} target="_blank" rel="noopener noreferrer" aria-label="Chat with Pogazone on WhatsApp" onClick={() => trackEnquiry("event_direct")}><Image src="/media/whatsapp-glyph.svg" alt="" width={27} height={27} loading="eager" unoptimized /><span>WhatsApp</span></a>;
+  return href && <a className="floating-whatsapp" data-hero-visible={pathname === "/" && visibleHero} data-enquiry-visible={pathname === visibleEnquiryPath} href={href} target="_blank" rel="noopener noreferrer" aria-label="Chat with Pogazone on WhatsApp" onClick={() => trackEnquiry("event_direct")}><Image src="/media/whatsapp-glyph.svg" alt="" width={27} height={27} loading="eager" unoptimized /><span>WhatsApp</span></a>;
 }

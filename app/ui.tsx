@@ -2,9 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Symbol } from "./art";
 import { occasions, services, type Photo } from "./programme";
+import { socialProfiles, whatsapp, whatsappLink } from "./site-config";
 
 export function Wordmark() {
-  return <Link className="wordmark" href="/" aria-label="Pogazone home"><Image src="/media/pogazone-wordmark.webp" width={960} height={209} alt="" loading="eager" unoptimized /></Link>;
+  return <Link className="wordmark" href="/" aria-label="Pogazone home"><Image src="/media/pogazone-wordmark-alpha.webp" width={960} height={209} alt="" loading="eager" unoptimized /></Link>;
 }
 
 export function Picture({ photo, sizes = "(max-width: 740px) 100vw, 50vw", preload = false, className = "" }: { photo: Photo; sizes?: string; preload?: boolean; className?: string }) {
@@ -20,13 +21,21 @@ export function FinalEnquiry() {
 }
 
 export function Footer() {
-  return <footer className="site-footer"><div className="wrap footer-grid"><div><Wordmark /></div><nav aria-label="Services">{services.map(service => <Link key={service.id} href={"/" + service.id}>{service.name}</Link>)}</nav><nav aria-label="More from Pogazone"><Link href="/events">Events</Link><Link href="/gallery">Gallery</Link><Link href="/play">Play a demo</Link><Link href="/#booking">Enquire</Link></nav></div></footer>;
+  return <footer className="site-footer"><div className="wrap footer-grid">
+    <div><Wordmark /><p>Games and live stalls for events across India.</p></div>
+    <nav aria-label="Services">{services.map(service => <Link key={service.id} href={"/" + service.id}>{service.name}</Link>)}</nav>
+    <nav aria-label="Explore Pogazone"><Link href="/events">Events</Link><Link href="/gallery">Gallery</Link><Link href="/#booking">Enquire</Link><Link href="/play">Interactive demos</Link></nav>
+    <nav aria-label="Contact Pogazone">
+      {whatsapp && <a href={whatsappLink("Hello Pogazone! I’d like to enquire about an event.")!} target="_blank" rel="noopener noreferrer">WhatsApp +{whatsapp}</a>}
+      {socialProfiles.map(profile => <a key={profile.name} href={profile.href} target="_blank" rel="noopener noreferrer">{profile.name}</a>)}
+    </nav>
+  </div></footer>;
 }
 
 export function OccasionPanels({ heading: Heading = "h3" }: { heading?: "h2" | "h3" }) {
   return <div className="occasion-panels">{occasions.map(event => <article key={event.id}>
     <Link href={"/events/" + event.id} className="occasion-panel">
-      <div className="occasion-image" aria-hidden="true"><div data-scroll-image><Picture photo={event.photo} sizes="(max-width: 740px) 94vw, (max-width: 1000px) 50vw, 56vw" /></div></div>
+      <div className="occasion-image" aria-hidden="true"><div><Picture photo={event.photo} sizes="(max-width: 740px) 94vw, (max-width: 1000px) 50vw, 56vw" /></div></div>
       <div className="occasion-caption"><Heading>{event.name}</Heading><p>{event.copy}</p></div>
     </Link>
   </article>)}</div>;

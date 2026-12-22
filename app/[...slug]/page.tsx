@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Symbol } from "../art";
-import { Catalogue, Lightbox, RouteMotion } from "../editorial";
+import { Catalogue, Lightbox } from "../editorial";
 import { AddExperience, PlanOccasion, WhatsAppAction } from "../planning";
 import { OfferEnquiry } from "../offer-enquiry";
-import { availabilityLabel, experienceUrl, experiences, featuredExperience, getExperience, legacyRoutes, machines, occasions, photos, publishedMachine, routePaths, services, type Experience, type Photo } from "../programme";
+import { availabilityLabel, experienceUrl, experiences, featuredExperience, legacyRoutes, machines, occasions, photos, publishedMachine, recommendedFor, routePaths, services, type Experience, type Photo } from "../programme";
 import { JsonLd, programmeSchema } from "../schema";
 import { whatsapp, whatsappLink } from "../site-config";
 import { FinalEnquiry, OccasionPanels, Picture, TextLink } from "../ui";
@@ -39,11 +39,11 @@ function read(slug: string[]) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const page = read(slug);
-  const title = page.machine ? page.title + " Machine Sales & Rental" : page.title;
+  const title = page.machine ? page.title + " Machine Sales & Rental" : page.experience ? page.experience.seoTitle ?? page.title + " for Events in India" : page.title;
   const description = page.copy + " Enquire with Pogazone for availability in India.";
   const url = "/" + slug.join("/");
   const images = [(page.photo ?? photos.hero).src];
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, siteName: "Pogazone", locale: "en_IN", images }, twitter: { card: "summary_large_image", title, description, images } };
+  return { title, description, ...(page.experience?.events ? { keywords: [page.title, "event entertainment India", ...page.experience.events] } : {}), alternates: { canonical: url }, openGraph: { title, description, url, siteName: "Pogazone", locale: "en_IN", images }, twitter: { card: "summary_large_image", title, description, images } };
 }
 
 const parentLabel = (href: string) => href === "/events" ? "Events" : services.find(service => "/" + service.id === href)?.name ?? "Home";
@@ -70,30 +70,33 @@ export default async function ProgrammePage({ params }: Props) {
   const page = read(slug);
   const { title, copy, photo, parent, machine, occasion, experience } = page;
   const section = slug[0];
-  const structuredData = programmeSchema("/" + slug.join("/"), title, copy, parent, parentLabel(parent), machine ? "Product" : experience || occasion ? "Service" : "WebPage");
+  const structuredData = programmeSchema("/" + slug.join("/"), title, copy, parent, parentLabel(parent), machine ? "Product" : experience || occasion ? "Service" : "WebPage", experience);
   return <main id="main" className="inner-page" tabIndex={-1}>
     <JsonLd data={structuredData} />
     {machine ? <>
       <section className="product-page wrap"><Bread href={parent} /><div className="product-grid">
-        <div><h1>{title}</h1><p>{copy}</p><div className="product-actions"><WhatsAppAction kind="machine_purchase" href={whatsappLink("Hello Pogazone! I’m interested in buying " + title + ". Please share current photos, specifications and purchase availability.")}>Enquire to purchase</WhatsAppAction><WhatsAppAction kind="machine_rental" href={whatsappLink("Hello Pogazone! I’m interested in renting " + title + ". Please let me know what event information you need to confirm availability.")}>Enquire to rent</WhatsAppAction></div></div>
+        <div><h1>{title}</h1><p>{copy}</p><div className="product-actions"><Link className="fold" href="#enquire">Request a quote <Symbol name="arrow" size={19} /></Link><WhatsAppAction secondary kind="machine_purchase" href={whatsappLink("Hello Pogazone! I’m interested in buying " + title + ". Please share current photos, specifications and purchase availability.")}>Enquire to purchase</WhatsAppAction><WhatsAppAction secondary kind="machine_rental" href={whatsappLink("Hello Pogazone! I’m interested in renting " + title + ". Please let me know what event information you need to confirm availability.")}>Enquire to rent</WhatsAppAction></div></div>
         <Lightbox product items={[{ name: "Full machine concept", photo: machine.photo }, { name: "Example in play", photo: featuredExperience(machine.game).photo }]} />
       </div><p className="photo-note">Illustrative imagery. Ask for photos of the current machine and its verified specifications.</p></section>
       <section className="wrap product-notes"><h2>Machine details</h2><dl><div><dt>How it plays</dt><dd>{machine.operation}</dd></div><div><dt>Specifications</dt><dd><ul>{publishedMachine(machine.id)?.highlights.map(line => <li key={line}>{line}</li>)}</ul></dd></div></dl><TextLink href="#enquire">Request a quote</TextLink></section>
     </> : occasion ? <>
       <DetailPlate {...{ title, copy, photo, parent }} theme={(["weddings", "birthdays", "private-celebrations"].includes(occasion.id) ? "occasion-warm " : "occasion-green ") + "occasion-" + occasion.id}><PlanOccasion id={occasion.id} /></DetailPlate>
       <section className="wrap occasion-plan"><h2>Plan the space</h2><p>{occasion.advice}</p></section>
-      <Recommendations items={occasion.picks.map(getExperience)} title="Suggested experiences" />
+      <Recommendations items={recommendedFor(occasion)} title="Suggested experiences" />
     </> : experience ? <>
-      <DetailPlate {...{ title, copy, photo, parent }} theme={experience.service === "live-stalls" ? "occasion-green" : "occasion-warm"}><div className="action-row"><AddExperience id={experience.id} /><TextLink href="/#booking">Open event planner</TextLink></div></DetailPlate>
-      <section className="wrap occasion-plan"><h2>What to expect</h2><div>{experience.detail && <p>{experience.detail}</p>}{experience.highlights && <ul>{experience.highlights.map(line => <li key={line}>{line}</li>)}</ul>}<p>{availabilityLabel(experience)}. Availability is confirmed for your event date.</p></div></section>
+      <DetailPlate {...{ title, copy, photo, parent }} theme={experience.service === "live-stalls" ? "occasion-green" : "occasion-warm"}><div className="action-row"><Link className="fold" href="#enquire">Request a quote <Symbol name="arrow" size={19} /></Link><WhatsAppAction secondary kind="experience" href={whatsappLink("Hello Pogazone! I’d like to enquire about " + title + " for an event in India. Please confirm availability.")}>WhatsApp enquiry</WhatsAppAction><AddExperience secondary id={experience.id} /><TextLink href="/#booking">Open event planner</TextLink></div></DetailPlate>
+      <section className="wrap occasion-plan"><h2>What to expect</h2><div>{experience.instructions ? <p>{experience.instructions}</p> : experience.detail && <p>{experience.detail}</p>}{experience.highlights && !experience.instructions && <ul>{experience.highlights.map(line => <li key={line}>{line}</li>)}</ul>}{experience.events && <p>Suitable for {experience.events.join(", ").toLowerCase()}.</p>}<p>{availabilityLabel(experience)}. Availability is confirmed for your event date.</p></div></section>
       <Recommendations items={experiences.filter(item => item.service === experience.service && item.id !== experience.id).slice(0, 3)} title="More experiences" />
     </> : <>
-      <section className="index-title wrap"><h1>{title}</h1><p>{copy}</p></section>
+      <section className="index-title wrap"><h1>{title}</h1><p>{copy}</p>
+        {section === "machine-sales" ? <Link className="fold" href="#enquire">Request a machine quote <Symbol name="arrow" size={19} /></Link>
+          : section === "game-rentals" || section === "live-stalls" ? <Link className="fold" href="/#booking">Plan an event <Symbol name="arrow" size={19} /></Link> : null}
+      </section>
       {section === "machine-sales" ? <section className="wrap machine-index" aria-label="Machines for sale"><div className="machine-spread">{machines.map(item => <article key={item.id}><Link className="photo-crop" href={"/machine-sales/" + item.id} aria-label={item.name}><Picture photo={item.photo} /></Link><div className="machine-row"><h2>{item.name}</h2><Link className="disc" aria-label={"Details about " + item.name} href={"/machine-sales/" + item.id}><Symbol name="arrow" /></Link></div><p>{item.copy}</p></article>)}</div><p className="photo-note">Illustrative machine images. Ask for current photos and specifications.</p></section>
-        : section === "events" ? <section className="wrap all-occasions" aria-label="Types of events"><RouteMotion /><OccasionPanels heading="h2" /><p className="photo-note">Illustrative imagery</p></section>
+        : section === "events" ? <section className="wrap all-occasions" aria-label="Types of events"><OccasionPanels heading="h2" /><p className="photo-note">Illustrative imagery</p></section>
           : <section className="wrap catalogue-section" aria-label={title + " catalogue"}><Catalogue items={experiences.filter(item => item.service === section)} /></section>}
     </>}
-    {(machine || occasion || experience) && <Quote title={title} machine={Boolean(machine)} />}
+    {(machine || occasion || experience || section === "machine-sales") && <Quote title={title} machine={Boolean(machine) || section === "machine-sales"} />}
     <FinalEnquiry />
   </main>;
 }

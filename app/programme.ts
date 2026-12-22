@@ -1,9 +1,11 @@
 import { catalogue } from "./content";
 import { gamePhotos } from "./game-photos";
 import { groups, offerPath, type Offering } from "./offerings";
+import { catalogueProfiles } from "./catalogue-additions";
+import { cataloguePhotos } from "./catalogue-photos";
 
 export type Photo = { src: string; alt: string; position?: string };
-export type Experience = { id: string; name: string; copy: string; category: string; service: "game-rentals" | "live-stalls"; availability: "primary" | "request"; photo?: Photo; detail: string; highlights?: readonly string[]; additional?: boolean };
+export type Experience = { id: string; name: string; copy: string; category: string; service: "game-rentals" | "live-stalls"; availability: "primary" | "request"; photo?: Photo; detail: string; highlights?: readonly string[]; additional?: boolean; instructions?: string; events?: readonly string[]; seoTitle?: string };
 
 export const photos = {
   hero: { src: "/media/editorial-play.webp", alt: "Two guests share a lively moment over a foosball table", position: "57% 45%" },
@@ -45,11 +47,25 @@ const publishedExperiences = [
   ...groups.stalls.items.map(item => ({ item, id: stallId(item.slug), service: "live-stalls" as const, category: keepsakes.has(item.slug) ? "Keepsakes" : stallArtistry.has(item.slug) ? "Artistry" : "Photo Experiences" })),
 ];
 
-export const experiences: Experience[] = [
+const existingExperiences: Experience[] = [
   ...startingExperiences.map(experience => ({ ...experience, highlights: publishedExperiences.find(entry => entry.id === experience.id && entry.service === experience.service)?.item.highlights })),
   ...publishedExperiences.filter(entry => !startingExperiences.some(item => item.id === entry.id && item.service === entry.service)).map(({ item, id, service, category }) => ({
     id, name: item.name, copy: item.summary, category, service, availability: item.availability === "core" ? "primary" as const : "request" as const,
-    photo: item.image, detail: "", highlights: item.highlights, additional: true,
+    photo: item.image ?? cataloguePhotos[id], detail: "", highlights: item.highlights, additional: true,
+  })),
+];
+
+// Enrich existing entries in place to retain their published URLs and saved plans.
+// New activities use the same catalogue, planner and static route pipeline.
+export const experiences: Experience[] = [
+  ...existingExperiences.map(experience => {
+    const profile = catalogueProfiles[experience.id];
+    if (experience.id === "fridge-magnets") return { ...experience, instructions: "Choose a photo or design with the host, personalise it and collect the finished magnet. Confirm print quantities and turnaround in advance.", events: ["Weddings", "Corporate events", "Private celebrations"] };
+    if (experience.id === "mehendi") return { ...experience, instructions: "Choose a design with the artist and sit while it is applied. Allow time for the henna to dry and confirm suitable materials with the artist.", events: ["Weddings", "Private celebrations", "Birthdays"] };
+    return profile ? { ...experience, ...profile, detail: profile.instructions, additional: false } : experience;
+  }),
+  ...Object.entries(catalogueProfiles).filter(([id]) => !existingExperiences.some(item => item.id === id)).map(([id, profile]) => ({
+    id, ...profile, detail: profile.instructions, availability: "request" as const,
   })),
 ];
 
@@ -85,6 +101,12 @@ export const occasions = [
   { id: "private-celebrations", name: "Private celebrations", copy: "A few friendly rounds, or a full activity area for your party.", advice: "Set aside one spot for friendly competition and another for an activity guests can join at their own pace.", photo: featuredExperience("carrom").photo, picks: ["carrom", "foosball", "mehendi"] },
   { id: "event-agencies", name: "Event agency partnerships", copy: "Combine games and live stalls in a single brief for your clients.", advice: "Share venue access, setup windows and the audience size. We can discuss staffing, logistics and repeat bookings for your events.", photo: photos.social, picks: ["baton", "foosball", "fridge-magnets"] },
 ];
+
+export function recommendedFor(occasion: (typeof occasions)[number]): Experience[] {
+  const selected = occasion.picks.map(getExperience);
+  const matches = experiences.filter(item => item.events?.includes(occasion.name) && !occasion.picks.includes(item.id));
+  return [...selected, ...matches];
+}
 
 export const galleryItems = [
   { name: "Carrom at a wedding", photo: photos.courtyard },

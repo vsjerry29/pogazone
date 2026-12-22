@@ -14,3 +14,17 @@ export const whatsapp = /^[1-9][0-9]{6,14}$/.test(number) ? number : null;
 export function whatsappLink(message: string) {
   return whatsapp ? "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(message) : null;
 }
+
+function socialUrl(value: string | undefined, domain: string) {
+  try {
+    const url = new URL(value || "");
+    if (url.protocol === "https:" && (url.hostname === domain || url.hostname === "www." + domain) && url.pathname !== "/") return url.href;
+  } catch { /* Only publish configured, valid social profiles. */ }
+  return null;
+}
+
+export const socialProfiles = [
+  { name: "Instagram", href: socialUrl(process.env.POGAZONE_INSTAGRAM_URL, "instagram.com") },
+  { name: "Facebook", href: socialUrl(process.env.POGAZONE_FACEBOOK_URL, "facebook.com") },
+  { name: "LinkedIn", href: socialUrl(process.env.POGAZONE_LINKEDIN_URL, "linkedin.com") },
+].filter((profile): profile is { name: string; href: string } => !!profile.href);
