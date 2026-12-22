@@ -1,8 +1,9 @@
 import { catalogue } from "./content";
 import { gamePhotos } from "./game-photos";
+import { groups, offerPath, type Offering } from "./offerings";
 
 export type Photo = { src: string; alt: string; position?: string };
-export type Experience = { id: string; name: string; copy: string; category: string; service: "game-rentals" | "live-stalls"; availability: "primary" | "request"; photo: Photo; detail: string };
+export type Experience = { id: string; name: string; copy: string; category: string; service: "game-rentals" | "live-stalls"; availability: "primary" | "request"; photo?: Photo; detail: string; highlights?: readonly string[]; additional?: boolean };
 
 export const photos = {
   hero: { src: "/media/editorial-play.webp", alt: "Two guests share a lively moment over a foosball table", position: "57% 45%" },
@@ -25,18 +26,44 @@ const gameDetails: Record<string, string> = {
   runner: "A TV shows the game and a camera tracks the player. Move side to side and jump to avoid obstacles. Confirm the playable space with us when enquiring.",
 };
 
-export const experiences: Experience[] = [
+const startingExperiences: Experience[] = [
   ...[...catalogue].reverse().flatMap(category => category.games.map(game => ({
     id: game.id, name: game.name, copy: game.description, category: category.name, service: "game-rentals" as const, availability: game.availability,
     photo: gamePhotos[game.id]!, detail: gameDetails[game.id],
   }))),
-  { id: "fridge-magnets", name: "Fridge Magnets", copy: "Turn a photo or a design into a keepsake guests can take home.", category: "Keepsakes", service: "live-stalls", availability: "request", photo: photos.magnets, detail: "Guests stop at a live station to choose or personalise a design. Tell us about the event theme and what you would like guests to take home." },
-  { id: "mehendi", name: "Mehendi", copy: "A live henna station with designs applied by hand.", category: "Artistry", service: "live-stalls", availability: "request", photo: photos.mehendi, detail: "Guests can choose a design and sit with an artist as it is applied. Share your preferred style and guest count so we can discuss the format and queue." },
+  { id: "fridge-magnets", name: "Fridge Magnets", copy: "Turn a photo or a design into a keepsake guests can take home.", category: "Keepsakes", service: "live-stalls", availability: "primary", photo: photos.magnets, detail: "Guests stop at a live station to choose or personalise a design. Tell us about the event theme and what you would like guests to take home." },
+  { id: "mehendi", name: "Mehendi", copy: "A live henna station with designs applied by hand.", category: "Artistry", service: "live-stalls", availability: "primary", photo: photos.mehendi, detail: "Guests can choose a design and sit with an artist as it is applied. Share your preferred style and guest count so we can discuss the format and queue." },
+];
+
+const gameId = (slug: string) => ({ "catch-the-baton": "baton", "motion-runner": "runner" }[slug] ?? slug);
+const stallId = (slug: string) => slug === "fridge-magnet" ? "fridge-magnets" : slug;
+const digital = new Set(["ar-pose", "voice-control", "vr"]);
+const keepsakes = new Set(["charm-bar", "cap-customisation", "button-badges", "nfc-keychains", "iron-on-patches", "bobblehead", "live-printing"]);
+const stallArtistry = new Set(["perfume-bar", "temporary-tattoo", "face-painting", "digital-caricature"]);
+const publishedExperiences = [
+  ...groups.games.items.map(item => ({ item, id: gameId(item.slug), service: "game-rentals" as const, category: digital.has(item.slug) ? "Digital Games" : "Skill Challenges" })),
+  ...groups.stalls.items.map(item => ({ item, id: stallId(item.slug), service: "live-stalls" as const, category: keepsakes.has(item.slug) ? "Keepsakes" : stallArtistry.has(item.slug) ? "Artistry" : "Photo Experiences" })),
+];
+
+export const experiences: Experience[] = [
+  ...startingExperiences.map(experience => ({ ...experience, highlights: publishedExperiences.find(entry => entry.id === experience.id && entry.service === experience.service)?.item.highlights })),
+  ...publishedExperiences.filter(entry => !startingExperiences.some(item => item.id === entry.id && item.service === entry.service)).map(({ item, id, service, category }) => ({
+    id, name: item.name, copy: item.summary, category, service, availability: item.availability === "core" ? "primary" as const : "request" as const,
+    photo: item.image, detail: "", highlights: item.highlights, additional: true,
+  })),
 ];
 
 export const experienceUrl = (item: Experience) => "/" + item.service + "/" + item.id;
-export const availabilityLabel = (item: Experience) => item.availability === "primary" ? "Core game" : "On request";
+export const availabilityLabel = (item: Experience) => item.availability === "primary" ? item.service === "live-stalls" ? "Core live stall" : "Core game" : "On request";
 export function getExperience(id: string) { return experiences.find(item => item.id === id)!; }
+export function featuredExperience(id: string) {
+  const experience = getExperience(id);
+  return { ...experience, photo: gamePhotos[id] ?? experience.photo! };
+}
+
+export function publishedMachine(id: string): Offering | undefined {
+  return groups.machines.items.find(item => item.slug === id);
+}
 
 export const machines = [
   { id: "catch-the-baton", name: "Catch the Baton", game: "baton", photo: photos.baton, copy: "A freestanding reaction game that puts timing and hand-eye coordination to the test.", operation: "An overhead unit releases batons for a player to catch inside the play area." },
@@ -44,7 +71,7 @@ export const machines = [
 ];
 
 export const services = [
-  { id: "game-rentals", name: "Game Rentals", copy: "Quick rounds, head-to-head matches and team tournaments.", photo: getExperience("sling-puck").photo },
+  { id: "game-rentals", name: "Game Rentals", copy: "Quick rounds, head-to-head matches and team tournaments.", photo: featuredExperience("sling-puck").photo },
   { id: "live-stalls", name: "Live Stalls", copy: "Hands-on stations where guests can make something or take a moment.", photo: photos.magnets },
   { id: "machine-sales", name: "Machine Sales", copy: "Bring a permanent play station to your venue.", photo: photos.machine },
 ] as const;
@@ -52,18 +79,26 @@ export const services = [
 export const occasions = [
   { id: "corporate-events", name: "Corporate events", copy: "Short, shareable rounds for offsites, socials and team get-togethers.", advice: "Place a quick-play station near the break area, or schedule a foosball doubles tournament once the main programme ends.", photo: photos.social, picks: ["foosball", "baton", "fridge-magnets"] },
   { id: "weddings", name: "Weddings", copy: "Give both sides a reason to meet between ceremonies.", advice: "Pair one drop-in game with a quieter keepsake or mehendi station so guests can take part at their own pace.", photo: photos.courtyard, picks: ["mehendi", "fridge-magnets", "foosball"] },
-  { id: "college-festivals", name: "College festivals", copy: "Walk-up challenges that keep the crowd moving between acts.", advice: "Use quick individual turns to keep a busy queue moving, with a separate head-to-head table for longer rounds.", photo: getExperience("foosball").photo, picks: ["baton", "foosball", "sling-puck"] },
-  { id: "exhibitions", name: "Exhibitions", copy: "Give people a hands-on reason to stop at your stand.", advice: "Tell us about your stand footprint and visitor flow. Short turns and a clear waiting area work well when people are moving between stands.", photo: getExperience("runner").photo, picks: ["baton", "runner", "fridge-magnets"] },
-  { id: "birthdays", name: "Birthdays", copy: "Drop-in play and keepsakes for a guest list with mixed ages.", advice: "Match the games to your guest age range and the space at your venue. A tabletop station can run alongside the main activity.", photo: getExperience("jenga").photo, picks: ["jenga", "connect-four", "fridge-magnets"] },
-  { id: "private-celebrations", name: "Private celebrations", copy: "A few friendly rounds, or a full activity area for your party.", advice: "Set aside one spot for friendly competition and another for an activity guests can join at their own pace.", photo: getExperience("carrom").photo, picks: ["carrom", "foosball", "mehendi"] },
+  { id: "college-festivals", name: "College festivals", copy: "Walk-up challenges that keep the crowd moving between acts.", advice: "Use quick individual turns to keep a busy queue moving, with a separate head-to-head table for longer rounds.", photo: featuredExperience("foosball").photo, picks: ["baton", "foosball", "sling-puck"] },
+  { id: "exhibitions", name: "Exhibitions", copy: "Give people a hands-on reason to stop at your stand.", advice: "Tell us about your stand footprint and visitor flow. Short turns and a clear waiting area work well when people are moving between stands.", photo: featuredExperience("runner").photo, picks: ["baton", "runner", "fridge-magnets"] },
+  { id: "birthdays", name: "Birthdays", copy: "Drop-in play and keepsakes for a guest list with mixed ages.", advice: "Match the games to your guest age range and the space at your venue. A tabletop station can run alongside the main activity.", photo: featuredExperience("jenga").photo, picks: ["jenga", "connect-four", "fridge-magnets"] },
+  { id: "private-celebrations", name: "Private celebrations", copy: "A few friendly rounds, or a full activity area for your party.", advice: "Set aside one spot for friendly competition and another for an activity guests can join at their own pace.", photo: featuredExperience("carrom").photo, picks: ["carrom", "foosball", "mehendi"] },
+  { id: "event-agencies", name: "Event agency partnerships", copy: "Combine games and live stalls in a single brief for your clients.", advice: "Share venue access, setup windows and the audience size. We can discuss staffing, logistics and repeat bookings for your events.", photo: photos.social, picks: ["baton", "foosball", "fridge-magnets"] },
 ];
 
 export const galleryItems = [
   { name: "Carrom at a wedding", photo: photos.courtyard },
   { name: "Live mehendi", photo: photos.mehendi },
-  { name: "Catch the Baton", photo: getExperience("baton").photo },
+  { name: "Catch the Baton", photo: featuredExperience("baton").photo },
   { name: "Fridge magnets", photo: photos.magnets },
-  { name: "Connect Four", photo: getExperience("connect-four").photo },
+  { name: "Connect Four", photo: featuredExperience("connect-four").photo },
 ];
 
-export const routePaths = ["/", "/events", "/play", ...services.map(item => "/" + item.id), ...experiences.map(experienceUrl), ...machines.map(item => "/machine-sales/" + item.id), ...occasions.map(item => "/events/" + item.id)];
+export const routePaths = ["/", "/events", "/gallery", "/play", ...services.map(item => "/" + item.id), ...experiences.map(experienceUrl), ...machines.map(item => "/machine-sales/" + item.id), ...occasions.map(item => "/events/" + item.id)];
+export const legacyRoutes = new Map<string, string>([
+  ["/games", "/game-rentals"], ["/stalls", "/live-stalls"], ["/machines", "/machine-sales"],
+  ["/events/corporate", "/events/corporate-events"], ["/events/private-parties", "/events/private-celebrations"],
+  ...groups.games.items.map(item => [offerPath("games", item.slug), "/game-rentals/" + gameId(item.slug)] as const),
+  ...groups.stalls.items.map(item => [offerPath("stalls", item.slug), "/live-stalls/" + stallId(item.slug)] as const),
+  ...groups.machines.items.map(item => [offerPath("machines", item.slug), "/machine-sales/" + item.slug] as const),
+]);

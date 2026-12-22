@@ -44,8 +44,11 @@ export function usePlan() { return useContext(Planning)!; }
 export function AddExperience({ id, compact = false }: { id: string; compact?: boolean }) {
   const { plan, toggle } = usePlan();
   const selected = plan.ids.includes(id);
-  return <button type="button" className={compact ? "disc add-disc" : "fold"} aria-label={(selected ? "Remove " : "Add ") + getExperience(id).name + (selected ? " from event" : " to event")} aria-pressed={selected} onClick={() => toggle(id)}>
-    {!compact && (selected ? "Added to event" : "Add to event")} <Symbol name={selected ? "check" : "plus"} size={19} />
+  const name = getExperience(id).name;
+  const text = selected ? "Added to event" : "Add to event";
+  const label = compact ? (selected ? "Remove " + name + " from event" : "Add " + name + " to event") : text + ": " + name;
+  return <button type="button" className={compact ? "disc add-disc" : "fold"} aria-label={label} aria-pressed={selected} onClick={() => toggle(id)}>
+    {!compact && text} <Symbol name={selected ? "check" : "plus"} size={19} />
   </button>;
 }
 
@@ -69,14 +72,14 @@ export function WhatsAppAction({ href, kind, children }: { href: string | null; 
 
 export function FloatingWhatsApp({ href }: { href: string | null }) {
   const pathname = usePathname();
-  const [builderVisible, setBuilderVisible] = useState(false);
+  const [visibleEnquiryPath, setVisibleEnquiryPath] = useState<string | null>(null);
   useEffect(() => {
-    const builder = document.getElementById("booking");
-    if (!builder) return;
-    const observer = new IntersectionObserver(([entry]) => setBuilderVisible(entry.isIntersecting), { rootMargin: "-68px 0px -18% 0px" });
-    observer.observe(builder);
+    const enquiry = document.querySelector("#booking, #enquire");
+    if (!enquiry) return;
+    const observer = new IntersectionObserver(([entry]) => setVisibleEnquiryPath(entry.isIntersecting ? pathname : null), { rootMargin: "-68px 0px -18% 0px" });
+    observer.observe(enquiry);
     return () => observer.disconnect();
   }, [pathname]);
 
-  return href && <a className="floating-whatsapp" data-builder-visible={pathname === "/" && builderVisible} href={href} target="_blank" rel="noopener noreferrer" aria-label="Chat with Pogazone on WhatsApp" onClick={() => trackEnquiry("event_direct")}><Image src="/media/whatsapp-glyph.svg" alt="" width={27} height={27} loading="eager" unoptimized /><span>WhatsApp</span></a>;
+  return href && <a className="floating-whatsapp" data-enquiry-visible={pathname === visibleEnquiryPath} href={href} target="_blank" rel="noopener noreferrer" aria-label="Chat with Pogazone on WhatsApp" onClick={() => trackEnquiry("event_direct")}><Image src="/media/whatsapp-glyph.svg" alt="" width={27} height={27} loading="eager" unoptimized /><span>WhatsApp</span></a>;
 }

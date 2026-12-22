@@ -20,7 +20,7 @@ export function FinalEnquiry() {
 }
 
 export function Footer() {
-  return <footer className="site-footer"><div className="wrap footer-grid"><div><Wordmark /></div><nav aria-label="Services">{services.map(service => <Link key={service.id} href={"/" + service.id}>{service.name}</Link>)}</nav><nav aria-label="More from Pogazone"><Link href="/events">Events</Link><Link href="/play">Play a demo</Link><Link href="/#booking">Enquire</Link></nav></div></footer>;
+  return <footer className="site-footer"><div className="wrap footer-grid"><div><Wordmark /></div><nav aria-label="Services">{services.map(service => <Link key={service.id} href={"/" + service.id}>{service.name}</Link>)}</nav><nav aria-label="More from Pogazone"><Link href="/events">Events</Link><Link href="/gallery">Gallery</Link><Link href="/play">Play a demo</Link><Link href="/#booking">Enquire</Link></nav></div></footer>;
 }
 
 export function OccasionPanels({ heading: Heading = "h3" }: { heading?: "h2" | "h3" }) {

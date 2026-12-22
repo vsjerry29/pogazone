@@ -4,8 +4,9 @@ import { Symbol } from "./art";
 import { Featured, HeroMotion, Lightbox, RouteMotion } from "./editorial";
 import { EventBuilder } from "./event-builder";
 import { Signature } from "./signature";
-import { galleryItems, getExperience, machines, photos, services } from "./programme";
-import { siteUrl, whatsapp } from "./site-config";
+import { featuredExperience, galleryItems, machines, photos, services } from "./programme";
+import { whatsapp } from "./site-config";
+import { JsonLd, organization } from "./schema";
 import { FinalEnquiry, OccasionPanels, Picture, TextLink } from "./ui";
 
 export const metadata: Metadata = {
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return <main id="main" tabIndex={-1}>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: "Pogazone", url: siteUrl, ...(whatsapp ? { contactPoint: { "@type": "ContactPoint", telephone: "+" + whatsapp, contactType: "sales", areaServed: "IN" } } : {}) }).replace(/</g, "\\u003c") }} />
+    <JsonLd data={{ "@context": "https://schema.org", ...organization, ...(whatsapp ? { contactPoint: { "@type": "ContactPoint", telephone: "+" + whatsapp, contactType: "sales", areaServed: "IN" } } : {}) }} />
     <RouteMotion />
     <section className="hero" aria-labelledby="intro">
       <HeroMotion>
@@ -44,7 +45,7 @@ export default function Home() {
 
     <section className="features" aria-labelledby="featured-heading"><div className="wrap">
       <h2 id="featured-heading">Featured<br />experiences</h2>
-      <Featured items={["baton", "foosball", "fridge-magnets", "mehendi"].map(getExperience)} />
+      <Featured items={["baton", "foosball", "fridge-magnets", "mehendi"].map(featuredExperience)} />
     </div></section>
 
     <section className="booking-section" id="booking" aria-labelledby="booking-heading">

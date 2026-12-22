@@ -57,7 +57,7 @@ export function RouteMotion() {
   return null;
 }
 
-export function Featured({ items }: { items: Experience[] }) {
+export function Featured({ items }: { items: (Experience & { photo: Photo })[] }) {
   const [active, setActive] = useState(0);
   const rail = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -171,7 +171,7 @@ export function Catalogue({ items }: { items: Experience[] }) {
       {["", ...categories].map(category => <button key={category} type="button" aria-pressed={category === filter} onClick={() => { setFilter(category); setPreview(""); }}>{category || "All experiences"}</button>)}
     </div><label className="search-box"><span className="sr-only">Search experiences</span><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.4" cy="8.4" r="5.4" stroke="currentColor" strokeWidth="1.6"/><path d="m12.5 12.5 4 4" stroke="currentColor" strokeWidth="1.6"/></svg><input type="search" placeholder="Search experiences" value={search} onChange={event => setSearch(event.target.value)} /></label></div>
     <p className="sr-only" role="status">{shown.length} matching experiences</p>
-    {active ? <div className="catalogue-grid"><figure className="catalogue-preview"><Picture key={active.id} photo={active.photo} className="catalogue-picture" /><figcaption><div>{active.name}<small>{availabilityLabel(active)}</small></div><span>Illustrative imagery</span></figcaption></figure>
+    {active ? <div className="catalogue-grid"><figure className="catalogue-preview">{active.photo ? <Picture key={active.id} photo={active.photo} className="catalogue-picture" /> : <div className="catalogue-no-photo" key={active.id}><p>{active.copy}</p></div>}<figcaption><div>{active.name}<small>{availabilityLabel(active)}</small></div>{active.photo && <span>Illustrative imagery</span>}</figcaption></figure>
       <ul>{shown.map(item => <li key={item.id}>
         <button type="button" className="preview-name" aria-pressed={active.id === item.id} onPointerEnter={event => { if (event.pointerType === "mouse") setPreview(item.id); }} onFocus={() => setPreview(item.id)} onClick={() => setPreview(item.id)}>{item.name}</button>
         <Link className="catalogue-detail" href={experienceUrl(item)} aria-label={"Details about " + item.name}>Details</Link>

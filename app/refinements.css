@@ -118,6 +118,18 @@
   .catalogue-grid li { border-color: #d5d0c3; }
   .catalogue-detail { min-height: 44px; display: inline-flex; align-items: center; padding-inline: .3rem; font-size: .79rem; font-weight: 800; text-underline-offset: 4px; }
   .catalogue-detail:hover { text-decoration: underline; }
+  .catalogue-no-photo { display: grid; align-items: end; min-height: clamp(10rem,24vw,22rem); padding: clamp(1rem,3vw,2.4rem); background: var(--forest); color: var(--paper); }
+  .catalogue-no-photo p { max-width: 33ch; }
+  .detail-text-only { grid-template-columns: minmax(0,1fr); }
+  .recommendations li .recommendation-text { grid-template-columns: minmax(0,1fr) auto; min-height: 54px; }
+  .builder-extra summary { display: list-item; padding-block: .6rem; min-height: 44px; font-weight: 800; }
+  .builder-extra[open] > summary { margin-bottom: .55rem; }
+  .quote-section { padding-block: var(--section); background: #ebe6d5; }
+  .quote-grid { display: grid; grid-template-columns: minmax(0,.77fr) minmax(0,1.23fr); gap: clamp(1.25rem,5vw,5rem); }
+  .quote-grid h2 { margin-bottom: .85rem; font-size: clamp(2.45rem,5vw,5rem); }
+  .quote-grid .full { grid-column: 1 / -1; }
+  .gallery-index { padding-bottom: var(--section); }
+  .gallery-index .contact-sheet { grid-auto-rows: clamp(7.5rem,17vw,15rem); }
 
   @media (max-width: 850px) {
     .header-line { gap: .8rem; }
@@ -182,11 +194,13 @@
     .catalogue-controls .filter-bar button { white-space: nowrap; font-size: .79rem; }
     .catalogue-preview { top: 65px; }
     .catalogue-preview .picture { max-height: min(39vw,188px); }
+    .catalogue-no-photo { min-height: 7rem; }
+    .quote-grid, .quote-grid .planner-fields { grid-template-columns: minmax(0,1fr); }
     .catalogue-grid li :is(button,a) { scroll-margin-top: 185px; }
 
     .floating-whatsapp { width: 49px; height: 49px; min-height: 0; justify-content: center; padding: 0; }
     .floating-whatsapp span { display: none; }
-    .floating-whatsapp[data-builder-visible="true"] { visibility: hidden; }
+    .floating-whatsapp[data-enquiry-visible="true"] { visibility: hidden; }
   }
 
   @media (max-width: 360px) {

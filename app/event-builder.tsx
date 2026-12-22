@@ -91,8 +91,14 @@ export function EventBuilder({ phone }: { phone: string | null }) {
           {step === 1 && <>
             <p>Choose any that interest you, or continue for suggestions.</p>
             {groups.map(group => <fieldset className="builder-options" key={group.id}><legend>{group.name}</legend>
-              {experiences.filter(item => item.service === group.id).map(item => <label className="choice experience-option" key={item.id}><input type="checkbox" checked={plan.ids.includes(item.id)} onChange={() => toggle(item.id)} /><span>{item.name}</span></label>)}
+              {experiences.filter(item => item.service === group.id && !item.additional).map(item => <label className="choice experience-option" key={item.id}><input type="checkbox" checked={plan.ids.includes(item.id)} onChange={() => toggle(item.id)} /><span>{item.name}</span></label>)}
             </fieldset>)}
+            <details className="builder-extra">
+              <summary>More experiences on request</summary>
+              {groups.map(group => <fieldset className="builder-options" key={group.id}><legend>{group.name}</legend>
+                {experiences.filter(item => item.service === group.id && item.additional).map(item => <label className="choice experience-option" key={item.id}><input type="checkbox" checked={plan.ids.includes(item.id)} onChange={() => toggle(item.id)} /><span>{item.name}</span></label>)}
+              </fieldset>)}
+            </details>
           </>}
           {step === 2 && <div className="planner-fields contact-fields">
             <label>Your name<input required value={contact.name} onChange={event => setContact({ ...contact, name: event.target.value })} autoComplete="name" maxLength={80} pattern=".*\S.*" /></label>
