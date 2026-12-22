@@ -8,8 +8,11 @@ function getOrigin() {
 }
 export const siteUrl = getOrigin();
 export const absoluteUrl = (path: string) => new URL(path, siteUrl).href;
-const number = process.env.POGAZONE_WHATSAPP?.trim() || process.env.PLAYFLOOR_WHATSAPP?.trim() || "918110057884";
+const number = "919994912335";
 export const whatsapp = /^[1-9][0-9]{6,14}$/.test(number) ? number : null;
+export const whatsappDisplay = whatsapp?.startsWith("91") && whatsapp.length === 12
+  ? "+91 " + whatsapp.slice(2, 7) + " " + whatsapp.slice(7)
+  : whatsapp ? "+" + whatsapp : null;
 
 export function whatsappLink(message: string) {
   return whatsapp ? "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(message) : null;

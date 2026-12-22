@@ -1,0 +1,27 @@
+.mobile-nav details summary {
+  min-height: 52px; display: flex; align-items: center; justify-content: space-between;
+  font: 700 1.3rem/1.12 var(--display), sans-serif; border-bottom: 1px solid #51554c;
+}
+.mobile-nav details summary::after { content: "+"; color: var(--yellow); }
+.mobile-nav details[open] summary::after { content: "−"; }
+.mobile-nav details > div { display: grid; padding-left: 1rem; border-left: 2px solid var(--yellow); }
+.mobile-nav details > div a { min-height: 44px; display: flex; align-items: center; font-weight: 700; }
+.mobile-nav details a[aria-current] { color: var(--yellow); }
+.mobile-nav summary:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.site-footer .footer-grid nav strong { color: var(--yellow); font-size: 1rem; margin-bottom: .4rem; }
+.site-footer .footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; border-top: 1px solid #505249; padding-top: 1rem; font-size: .85rem; }
+.footer-legal a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: .25em; }
+.machine-quote-layout { display: grid; grid-template-columns: minmax(0,.75fr) minmax(0,1.4fr); gap: clamp(1.5rem,4vw,4rem); }
+.machine-quote-layout > div:first-child p { margin-top: 1rem; max-width: 42ch; }
+.machine-quote-forms { display: grid; gap: 2rem; }
+.machine-quote-forms > section { border-top: 2px solid var(--yellow); padding-top: 1rem; scroll-margin-top: 100px; }
+.machine-quote-forms h3 { font-size: clamp(1.5rem,3vw,2.5rem); margin-bottom: 1rem; }
+.related-services { padding-block: clamp(2rem,4vw,4rem); }
+.related-services h2 { font-size: clamp(2rem,4vw,3.5rem); margin-bottom: .8rem; }
+.related-services > div { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.privacy-page { padding-block: clamp(2.5rem,6vw,6rem); }
+.privacy-page section { margin-block: 2rem; max-width: 68ch; }
+.privacy-page h2 { font-size: clamp(1.8rem,3vw,3rem); margin-bottom: .6rem; }
+@media (max-width: 740px) {
+  .machine-quote-layout { grid-template-columns: 1fr; }
+}

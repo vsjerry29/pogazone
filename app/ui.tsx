@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Symbol } from "./art";
 import { occasions, services, type Photo } from "./programme";
-import { socialProfiles, whatsapp, whatsappLink } from "./site-config";
+import { socialProfiles, whatsapp, whatsappDisplay, whatsappLink } from "./site-config";
 
 export function Wordmark() {
   return <Link className="wordmark" href="/" aria-label="Pogazone home"><Image src="/media/pogazone-wordmark-alpha.webp" width={960} height={209} alt="" loading="eager" unoptimized /></Link>;
@@ -23,13 +23,14 @@ export function FinalEnquiry() {
 export function Footer() {
   return <footer className="site-footer"><div className="wrap footer-grid">
     <div><Wordmark /><p>Games and live stalls for events across India.</p></div>
-    <nav aria-label="Services">{services.map(service => <Link key={service.id} href={"/" + service.id}>{service.name}</Link>)}</nav>
-    <nav aria-label="Explore Pogazone"><Link href="/events">Events</Link><Link href="/gallery">Gallery</Link><Link href="/#booking">Enquire</Link><Link href="/play">Interactive demos</Link></nav>
-    <nav aria-label="Contact Pogazone">
-      {whatsapp && <a href={whatsappLink("Hello Pogazone! I’d like to enquire about an event.")!} target="_blank" rel="noopener noreferrer">WhatsApp +{whatsapp}</a>}
+    <nav aria-label="Services"><strong>Services</strong>{services.map(service => <Link key={service.id} href={"/" + service.id}>{service.name}</Link>)}</nav>
+    <nav aria-label="Explore Pogazone"><strong>Explore</strong><Link href="/events">Events</Link><Link href="/gallery">Gallery</Link><Link href="/#about">About Pogazone</Link><Link href="/#faq">FAQs</Link><Link href="/play">Interactive demos</Link></nav>
+    <nav aria-label="Contact Pogazone"><strong>Contact</strong>
+      {whatsapp && <a href={whatsappLink("Hello Pogazone! I’d like to enquire about an event.")!} target="_blank" rel="noopener noreferrer">WhatsApp {whatsappDisplay}</a>}
+      <Link href="/#agency-partnerships">Agency partnerships</Link><Link href="/#booking">Enquire</Link>
       {socialProfiles.map(profile => <a key={profile.name} href={profile.href} target="_blank" rel="noopener noreferrer">{profile.name}</a>)}
     </nav>
-  </div></footer>;
+  </div><div className="wrap footer-legal"><span>© {new Date().getFullYear()} Pogazone</span><Link href="/privacy">Privacy policy</Link></div></footer>;
 }
 
 export function OccasionPanels({ heading: Heading = "h3" }: { heading?: "h2" | "h3" }) {

@@ -14,7 +14,7 @@ type Props = { params: Promise<{ slug: string[] }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [...routePaths.filter(path => !["/", "/play", "/gallery"].includes(path)), ...legacyRoutes.keys()].map(path => ({ slug: path.slice(1).split("/") }));
+  return [...routePaths.filter(path => !["/", "/play", "/gallery", "/privacy"].includes(path)), ...legacyRoutes.keys()].map(path => ({ slug: path.slice(1).split("/") }));
 }
 
 function read(slug: string[]) {
@@ -62,6 +62,13 @@ function DetailPlate({ title, copy, photo, parent, children, theme }: { title: s
 }
 
 function Quote({ title, machine }: { title: string; machine: boolean }) {
+  if (machine) return <section className="quote-section" id="enquire"><div className="wrap machine-quote-layout">
+    <div><h2>Request a quote</h2><p>Choose a purchase or event rental enquiry. We’ll confirm the model, availability and terms.</p></div>
+    <div className="machine-quote-forms">
+      <section id="purchase"><h3>Purchase enquiry</h3><OfferEnquiry machine name={title} phone={whatsapp} intent="purchase" /></section>
+      <section id="rental"><h3>Rental enquiry</h3><OfferEnquiry machine name={title} phone={whatsapp} intent="rental" /></section>
+    </div>
+  </div></section>;
   return <section className="quote-section" id="enquire"><div className="wrap quote-grid"><div><h2>Request a quote</h2><p>{machine ? "Share your delivery city and quantity." : "Share your venue and requirements."}</p></div><OfferEnquiry machine={machine} name={title} phone={whatsapp} /></div></section>;
 }
 
@@ -75,10 +82,13 @@ export default async function ProgrammePage({ params }: Props) {
     <JsonLd data={structuredData} />
     {machine ? <>
       <section className="product-page wrap"><Bread href={parent} /><div className="product-grid">
-        <div><h1>{title}</h1><p>{copy}</p><div className="product-actions"><Link className="fold" href="#enquire">Request a quote <Symbol name="arrow" size={19} /></Link><WhatsAppAction secondary kind="machine_purchase" href={whatsappLink("Hello Pogazone! I’m interested in buying " + title + ". Please share current photos, specifications and purchase availability.")}>Enquire to purchase</WhatsAppAction><WhatsAppAction secondary kind="machine_rental" href={whatsappLink("Hello Pogazone! I’m interested in renting " + title + ". Please let me know what event information you need to confirm availability.")}>Enquire to rent</WhatsAppAction></div></div>
-        <Lightbox product items={[{ name: "Full machine concept", photo: machine.photo }, { name: "Example in play", photo: featuredExperience(machine.game).photo }]} />
-      </div><p className="photo-note">Illustrative imagery. Ask for photos of the current machine and its verified specifications.</p></section>
-      <section className="wrap product-notes"><h2>Machine details</h2><dl><div><dt>How it plays</dt><dd>{machine.operation}</dd></div><div><dt>Specifications</dt><dd><ul>{publishedMachine(machine.id)?.highlights.map(line => <li key={line}>{line}</li>)}</ul></dd></div></dl><TextLink href="#enquire">Request a quote</TextLink></section>
+        <div><h1>{title}</h1><p>{copy}</p><div className="product-actions"><Link className="fold" href="#purchase">Request purchase quote <Symbol name="arrow" size={19} /></Link><Link className="ink-link" href="#rental">Enquire to rent</Link></div></div>
+        <Lightbox product items={[{ name: machine.photoVerified ? "Machine photograph" : "Illustrative machine concept", photo: machine.photo }, { name: "Illustrative example in play", photo: featuredExperience(machine.game).photo }]} />
+      </div><p className="photo-note">{machine.photoVerified ? "Example in play is illustrative." : "Illustrative imagery. Ask for photos of the current machine and its verified specifications."}</p></section>
+      <section className="wrap product-notes"><h2>Machine details</h2><dl><div><dt>How it plays</dt><dd>{machine.operation}</dd></div>
+        {machine.verifiedSpecifications?.length ? machine.verifiedSpecifications.map(spec => <div key={spec.label}><dt>{spec.label}</dt><dd>{spec.value}</dd></div>) :
+          <div><dt>Specifications to confirm</dt><dd><ul>{publishedMachine(machine.id)?.highlights.map(line => <li key={line}>{line}</li>)}</ul></dd></div>}
+      </dl><TextLink href="#purchase">Request purchase quote</TextLink></section>
     </> : occasion ? <>
       <DetailPlate {...{ title, copy, photo, parent }} theme={(["weddings", "birthdays", "private-celebrations"].includes(occasion.id) ? "occasion-warm " : "occasion-green ") + "occasion-" + occasion.id}><PlanOccasion id={occasion.id} /></DetailPlate>
       <section className="wrap occasion-plan"><h2>Plan the space</h2><p>{occasion.advice}</p></section>
@@ -97,6 +107,7 @@ export default async function ProgrammePage({ params }: Props) {
           : <section className="wrap catalogue-section" aria-label={title + " catalogue"}><Catalogue items={experiences.filter(item => item.service === section)} /></section>}
     </>}
     {(machine || occasion || experience || section === "machine-sales") && <Quote title={title} machine={Boolean(machine) || section === "machine-sales"} />}
+    <section className="wrap related-services" aria-label="Explore other services"><h2>Explore services</h2><div>{services.filter(service => service.id !== section).map(service => <TextLink key={service.id} href={"/" + service.id}>{service.name}</TextLink>)}<TextLink href="/events">Events</TextLink></div></section>
     <FinalEnquiry />
   </main>;
 }

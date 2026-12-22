@@ -81,7 +81,12 @@ export function publishedMachine(id: string): Offering | undefined {
   return groups.machines.items.find(item => item.slug === id);
 }
 
-export const machines = [
+export type Machine = {
+  id: string; name: string; game: string; photo: Photo; copy: string; operation: string;
+  photoVerified?: boolean; verifiedSpecifications?: readonly { label: string; value: string }[];
+};
+// Populate verification fields only from the actual model's approved product information.
+export const machines: Machine[] = [
   { id: "catch-the-baton", name: "Catch the Baton", game: "baton", photo: photos.baton, copy: "A freestanding reaction game that puts timing and hand-eye coordination to the test.", operation: "An overhead unit releases batons for a player to catch inside the play area." },
   { id: "foosball", name: "Foosball", game: "foosball", photo: photos.foosball, copy: "A physical table-football game for head-to-head matches and doubles.", operation: "Side rods move the figures across the pitch and rotate to strike the ball." },
 ];
@@ -109,14 +114,17 @@ export function recommendedFor(occasion: (typeof occasions)[number]): Experience
 }
 
 export const galleryItems = [
-  { name: "Carrom at a wedding", photo: photos.courtyard },
+  { name: "Carrom", photo: photos.courtyard },
   { name: "Live mehendi", photo: photos.mehendi },
   { name: "Catch the Baton", photo: featuredExperience("baton").photo },
   { name: "Fridge magnets", photo: photos.magnets },
   { name: "Connect Four", photo: featuredExperience("connect-four").photo },
 ];
 
-export const routePaths = ["/", "/events", "/gallery", "/play", ...services.map(item => "/" + item.id), ...experiences.map(experienceUrl), ...machines.map(item => "/machine-sales/" + item.id), ...occasions.map(item => "/events/" + item.id)];
+// Add only photographs approved for publication and confirmed to depict a Pogazone event.
+export const verifiedEventGallery: { name: string; photo: Photo }[] = [];
+
+export const routePaths = ["/", "/events", "/gallery", "/play", "/privacy", ...services.map(item => "/" + item.id), ...experiences.map(experienceUrl), ...machines.map(item => "/machine-sales/" + item.id), ...occasions.map(item => "/events/" + item.id)];
 export const legacyRoutes = new Map<string, string>([
   ["/games", "/game-rentals"], ["/stalls", "/live-stalls"], ["/machines", "/machine-sales"],
   ["/events/corporate", "/events/corporate-events"], ["/events/private-parties", "/events/private-celebrations"],

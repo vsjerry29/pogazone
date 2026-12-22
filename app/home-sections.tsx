@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Lightbox } from "./editorial";
-import { galleryItems, machines, occasions } from "./programme";
+import { galleryItems, machines, occasions, verifiedEventGallery } from "./programme";
 import { Picture } from "./ui";
 
 const eventIds = ["corporate-events", "weddings", "college-festivals", "birthdays", "exhibitions", "private-celebrations"];
@@ -44,12 +44,12 @@ export function HomeMachines() {
 }
 
 export function HomeGallery() {
-  const items = galleryItems.map(item => ({ ...item, name: item.name === "Carrom at a wedding" ? "Carrom" : item.name }));
+  const items = verifiedEventGallery.length ? verifiedEventGallery : galleryItems;
   return <section className="home-gallery-section home-section" id="gallery" aria-labelledby="home-gallery-heading">
     <div className="home-container">
       <div className="home-section-head"><h2 id="home-gallery-heading">The gallery.</h2><Link className="home-text-action" href="/gallery">Open gallery</Link></div>
       <Lightbox items={items} />
-      <p className="home-image-note">Illustrative examples of games and live stalls.</p>
+      <p className="home-image-note">{verifiedEventGallery.length ? "Photographs from Pogazone events." : "Illustrative examples of games and live stalls."}</p>
     </div>
   </section>;
 }

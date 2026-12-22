@@ -64,10 +64,10 @@ export function EventBuilder({ phone }: { phone: string | null }) {
       <a className="home-text-action" href="/#games">Browse experiences</a>
     </details>
     <form className="home-enquiry-form" onSubmit={submit} onChange={() => { if (draft) setDraft(""); }}>
-      <label>Event type<select required value={plan.occasion} onChange={event => patch({ occasion: event.target.value })}>
+      <div className="home-form-field"><label htmlFor="booking-event-type">Event type</label><select id="booking-event-type" required value={plan.occasion} onChange={event => patch({ occasion: event.target.value })}>
         <option value="">Select event type</option>
         {[...occasions, { id: "other", name: "Other event" }].map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
-      </select></label>
+      </select></div>
       <label>City or venue<input required autoComplete="address-level2" maxLength={120} pattern=".*\S.*" placeholder="City or venue" value={plan.city} onChange={event => patch({ city: event.target.value })} /></label>
       <label>Event date <span>(optional)</span><input type="date" max="9999-12-31" value={plan.date} onChange={event => patch({ date: event.target.value })} /></label>
       <label>Guest count <span>(optional)</span><input type="number" min="1" step="1" inputMode="numeric" placeholder="Guests" value={plan.guests} onChange={event => patch({ guests: event.target.value })} /></label>
