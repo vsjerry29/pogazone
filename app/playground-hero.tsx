@@ -97,7 +97,6 @@ export function PlaygroundHero() {
       </div>)}
     </div>
     <HeroActions />
-    <span className="pg-illustrative">Illustrative models</span>
     <noscript><style>{" .pg-stage{display:block!important}.pg-tabs{display:none!important}.pg-object{display:block!important;position:relative!important;width:100%!important;inset:auto!important}.pg-object .pg-art-button{height:auto!important}.pg-object .pg-object-label{position:relative!important;inset:auto!important} "}</style></noscript>
   </div>
   </>;
