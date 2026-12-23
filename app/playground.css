@@ -45,7 +45,6 @@
   .pg-convert { display: flex; align-items: center; }
   .pg-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.3rem; }
   .pg-magnetic > span { display: inline-flex; align-items: center; gap: .6rem; transform: translate(var(--pull-x, 0px), var(--pull-y, 0px)); transition: transform 180ms var(--ease); }
-  .pg-illustrative { font-size: .75rem; font-weight: 650; }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .pg-magnetic:hover::before { animation: pg-fill 180ms var(--ease); }
   }
@@ -88,7 +87,6 @@
     .pg-object[data-kind="foosball"] .pg-play-link { margin-left: 8%; }
     .pg-intro { grid-column: 1; grid-row: 3; margin-top: .6rem; }
     .pg-convert { grid-column: 2; grid-row: 3; margin-top: .6rem; }
-    .pg-illustrative { grid-column: 1 / -1; grid-row: 4; justify-self: end; margin-top: .25rem; }
     .pg-baton-art { aspect-ratio: 997 / 860; }
   }
   @media (max-width: 1000px) {
@@ -112,7 +110,6 @@
     .pg-art-button { display: flex; flex-direction: column; justify-content: center; }
     .pg-convert { margin-top: 1rem; }
     .pg-actions { width: 100%; justify-content: space-between; }
-    .pg-illustrative { display: block; text-align: right; margin-top: .5rem; }
   }
   @media (min-width: 701px) and (max-width: 1000px) {
     .pg-shell { max-width: 820px; }
@@ -230,7 +227,6 @@
     .pg-convert { grid-column: 3; grid-row: 3; margin: 0; }
     .pg-convert-bottom { justify-content: flex-start; }
     .pg-actions { justify-content: flex-start; flex-wrap: nowrap; gap: .8rem; }
-    .pg-illustrative { display: block; text-align: right; margin-top: .5rem; }
   }
   @media (max-width: 1000px) {
     .pg-shell { max-width: 720px; }

@@ -24,7 +24,6 @@ export function HomeEvents() {
           <h3>{event.name === "Private celebrations" ? "Private events" : event.name}</h3>
         </Link>;
       })}</div>
-      <p className="home-image-note">Illustrative imagery</p>
     </div>
   </section>;
 }
@@ -38,7 +37,6 @@ export function HomeMachines() {
         <h3><Link href={"/machine-sales/" + machine.id}>{machine.name === "Foosball" ? "Foosball table" : machine.name + " machine"}</Link></h3>
         <Link className="home-text-action" href={"/machine-sales/" + machine.id + "#enquire"}>Request a quote<span className="sr-only"> for {machine.name}</span></Link>
       </article>)}
-      <p className="home-machine-note">Illustrative machine images. Ask for current photos and specifications.</p>
     </div>
   </section>;
 }
@@ -49,7 +47,6 @@ export function HomeGallery() {
     <div className="home-container">
       <div className="home-section-head"><h2 id="home-gallery-heading">The gallery.</h2><Link className="home-text-action" href="/gallery">Open gallery</Link></div>
       <Lightbox items={items} />
-      <p className="home-image-note">{verifiedEventGallery.length ? "Photographs from Pogazone events." : "Illustrative examples of games and live stalls."}</p>
     </div>
   </section>;
 }

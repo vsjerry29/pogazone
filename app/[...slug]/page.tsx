@@ -58,7 +58,7 @@ function Recommendations({ items, title }: { items: Experience[]; title: string 
 }
 
 function DetailPlate({ title, copy, photo, parent, children, theme }: { title: string; copy: string; photo?: Photo; parent: string; children: React.ReactNode; theme: string }) {
-  return <section className={"detail-plate " + theme}><div className={"wrap detail-grid" + (photo ? "" : " detail-text-only")}><div><Bread href={parent} /><h1>{title}</h1><p>{copy}</p>{children}</div>{photo && <figure><Picture photo={photo} preload /><figcaption>Illustrative imagery</figcaption></figure>}</div></section>;
+  return <section className={"detail-plate " + theme}><div className={"wrap detail-grid" + (photo ? "" : " detail-text-only")}><div><Bread href={parent} /><h1>{title}</h1><p>{copy}</p>{children}</div>{photo && <figure><Picture photo={photo} preload /></figure>}</div></section>;
 }
 
 function Quote({ title, machine }: { title: string; machine: boolean }) {
@@ -83,8 +83,8 @@ export default async function ProgrammePage({ params }: Props) {
     {machine ? <>
       <section className="product-page wrap"><Bread href={parent} /><div className="product-grid">
         <div><h1>{title}</h1><p>{copy}</p><div className="product-actions"><Link className="fold" href="#purchase">Request purchase quote <Symbol name="arrow" size={19} /></Link><Link className="ink-link" href="#rental">Enquire to rent</Link></div></div>
-        <Lightbox product items={[{ name: machine.photoVerified ? "Machine photograph" : "Illustrative machine concept", photo: machine.photo }, { name: "Illustrative example in play", photo: featuredExperience(machine.game).photo }]} />
-      </div><p className="photo-note">{machine.photoVerified ? "Example in play is illustrative." : "Illustrative imagery. Ask for photos of the current machine and its verified specifications."}</p></section>
+        <Lightbox product items={[{ name: "Machine view", photo: machine.photo }, { name: "In play", photo: featuredExperience(machine.game).photo }]} />
+      </div></section>
       <section className="wrap product-notes"><h2>Machine details</h2><dl><div><dt>How it plays</dt><dd>{machine.operation}</dd></div>
         {machine.verifiedSpecifications?.length ? machine.verifiedSpecifications.map(spec => <div key={spec.label}><dt>{spec.label}</dt><dd>{spec.value}</dd></div>) :
           <div><dt>Specifications to confirm</dt><dd><ul>{publishedMachine(machine.id)?.highlights.map(line => <li key={line}>{line}</li>)}</ul></dd></div>}
@@ -102,8 +102,8 @@ export default async function ProgrammePage({ params }: Props) {
         {section === "machine-sales" ? <Link className="fold" href="#enquire">Request a machine quote <Symbol name="arrow" size={19} /></Link>
           : section === "game-rentals" || section === "live-stalls" ? <Link className="fold" href="/#booking">Plan an event <Symbol name="arrow" size={19} /></Link> : null}
       </section>
-      {section === "machine-sales" ? <section className="wrap machine-index" aria-label="Machines for sale"><div className="machine-spread">{machines.map(item => <article key={item.id}><Link className="photo-crop" href={"/machine-sales/" + item.id} aria-label={item.name}><Picture photo={item.photo} /></Link><div className="machine-row"><h2>{item.name}</h2><Link className="disc" aria-label={"Details about " + item.name} href={"/machine-sales/" + item.id}><Symbol name="arrow" /></Link></div><p>{item.copy}</p></article>)}</div><p className="photo-note">Illustrative machine images. Ask for current photos and specifications.</p></section>
-        : section === "events" ? <section className="wrap all-occasions" aria-label="Types of events"><OccasionPanels heading="h2" /><p className="photo-note">Illustrative imagery</p></section>
+      {section === "machine-sales" ? <section className="wrap machine-index" aria-label="Machines for sale"><div className="machine-spread">{machines.map(item => <article key={item.id}><Link className="photo-crop" href={"/machine-sales/" + item.id} aria-label={item.name}><Picture photo={item.photo} /></Link><div className="machine-row"><h2>{item.name}</h2><Link className="disc" aria-label={"Details about " + item.name} href={"/machine-sales/" + item.id}><Symbol name="arrow" /></Link></div><p>{item.copy}</p></article>)}</div></section>
+        : section === "events" ? <section className="wrap all-occasions" aria-label="Types of events"><OccasionPanels heading="h2" /></section>
           : <section className="wrap catalogue-section" aria-label={title + " catalogue"}><Catalogue items={experiences.filter(item => item.service === section)} /></section>}
     </>}
     {(machine || occasion || experience || section === "machine-sales") && <Quote title={title} machine={Boolean(machine) || section === "machine-sales"} />}

@@ -13,9 +13,9 @@ export const photos = {
   magnets: { src: "/media/editorial-magnets.webp", alt: "Hands arrange photo keepsakes on a live magnet-making worktop" },
   social: { src: "/media/editorial-social.webp", alt: "Guests gather around a wooden tabletop game at an indoor social" },
   courtyard: { src: "/media/editorial-courtyard.webp", alt: "Wedding guests play carrom in a sunlit courtyard", position: "50% 55%" },
-  machine: { src: "/media/editorial-machine.webp", alt: "Illustrative foosball table in a sunlit venue" },
-  baton: { src: "/media/machine-baton.webp", alt: "Illustrative full view of a freestanding baton-drop game" },
-  foosball: { src: "/media/machine-foosball.webp", alt: "Illustrative full view of a foosball table" },
+  machine: { src: "/media/editorial-machine.webp", alt: "Foosball table in a sunlit venue" },
+  baton: { src: "/media/machine-baton.webp", alt: "Full view of a freestanding baton-drop game" },
+  foosball: { src: "/media/machine-foosball.webp", alt: "Full view of a foosball table" },
 } satisfies Record<string, Photo>;
 
 const gameDetails: Record<string, string> = {

@@ -54,7 +54,7 @@ export function HomeDiscovery({ items }: { items: Experience[] }) {
       </div>
       {!matching.length && <p className="home-empty">No experiences match. Try another search or <button className="home-text-action" type="button" onClick={reset}>clear filters</button>.</p>}
       <div className="home-gallery-end">
-        <p>Illustrative imagery. All experiences are subject to availability confirmation.</p>
+        <p>All experiences are subject to availability confirmation.</p>
         {matching.length > limit && <button type="button" className="home-text-action" onClick={() => setLimit(value => value + 8)}>Show more experiences</button>}
         {limit > 4 && matching.length > 4 && <button type="button" className="home-text-action" onClick={() => setLimit(4)}>Show fewer</button>}
       </div>

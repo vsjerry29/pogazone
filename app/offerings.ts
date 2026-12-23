@@ -9,10 +9,10 @@ export type Offering = {
 };
 
 const photo = (id: string, alt: string) => ({ src: `/media/games/${id}.webp`, alt });
-const baton = photo("baton", "Illustrative catch the baton reflex game setup with falling yellow sticks");
-const foosball = photo("foosball", "Illustrative commercial foosball game table");
-const runner = photo("runner", "Illustrative screen-based movement game at an event");
-const eventImage = { src: "/media/press-event.webp", alt: "Illustration of guests enjoying a group event game" };
+const baton = photo("baton", "Catch the Baton reflex game setup with falling yellow sticks");
+const foosball = photo("foosball", "Commercial foosball game table");
+const runner = photo("runner", "Screen-based movement game at an event");
+const eventImage = { src: "/media/press-event.webp", alt: "Guests enjoying a group event game" };
 const item = (slug: string, name: string, summary: string, highlights: readonly string[], availability: Offering["availability"] = "request", image?: Offering["image"]): Offering =>
   ({ slug, name, summary, highlights, availability, image });
 
@@ -33,10 +33,10 @@ export const groups: Record<Group, { name: string; heading: string; description:
     items: [
       item("catch-the-baton", "Catch the Baton", "A crowd-friendly reflex challenge where players try to catch the randomly falling batons.", ["Fast individual rounds", "Works with a timed challenge or leaderboard", "Ask about the required floor space and power"], "core", baton),
       item("foosball", "Foosball", "Table football for head-to-head matches, doubles games and friendly tournaments.", ["Great for group participation", "Short matches or a tournament format", "Ask about table dimensions and access"], "core", foosball),
-      item("sling-puck", "Fast Sling Puck", "Two players race to flick their wooden pucks through the centre gate.", ["Compact tabletop game", "Quick competitive rounds", "Easy rules for mixed-age guests"], "request", photo("sling-puck", "Players using an illustrative wooden sling puck board")),
-      item("carrom", "Carrom", "A familiar tabletop accuracy challenge for casual play or team matches.", ["Drop-in play", "Tabletop setup", "Suitable for indoor lounges"], "request", photo("carrom", "Illustrative carrom board and striker")),
-      item("jenga", "Jenga", "Take turns removing wooden blocks without toppling the tower.", ["Group-friendly", "Ask about standard or giant size", "Simple rules"], "request", photo("jenga", "Illustrative wooden stacking tower")),
-      item("connect-four", "Connect Four", "Players compete to line up four discs before their opponent.", ["Quick two-player rounds", "Compact setup", "Ask about giant format"], "request", photo("connect-four", "Illustrative four-in-a-row game")),
+      item("sling-puck", "Fast Sling Puck", "Two players race to flick their wooden pucks through the centre gate.", ["Compact tabletop game", "Quick competitive rounds", "Easy rules for mixed-age guests"], "request", photo("sling-puck", "Players using a wooden sling puck board")),
+      item("carrom", "Carrom", "A familiar tabletop accuracy challenge for casual play or team matches.", ["Drop-in play", "Tabletop setup", "Suitable for indoor lounges"], "request", photo("carrom", "Carrom board and striker")),
+      item("jenga", "Jenga", "Take turns removing wooden blocks without toppling the tower.", ["Group-friendly", "Ask about standard or giant size", "Simple rules"], "request", photo("jenga", "Wooden stacking tower")),
+      item("connect-four", "Connect Four", "Players compete to line up four discs before their opponent.", ["Quick two-player rounds", "Compact setup", "Ask about giant format"], "request", photo("connect-four", "Four-in-a-row game")),
       item("motion-runner", "Motion-Controlled Runner", "Move, duck and jump to navigate a digital obstacle course on a screen.", ["Camera-based body tracking", "No handheld controller needed in the proposed setup", "Confirm lighting, screen and movement space"], "request", runner),
       item("reaction-light", "Reaction Light Challenge", "Players respond to illuminated targets to test speed and coordination.", ["Short competitive rounds", "Score-based challenges", "Confirm equipment and power access"]),
       item("maze-challenge", "Wooden Maze Challenge", "Steer a ball through a maze using a control wheel. A satisfying test of patience and accuracy.", ["Mechanical skill challenge", "Compact event footprint", "Confirm model and dimensions"]),

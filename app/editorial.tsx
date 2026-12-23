@@ -52,14 +52,14 @@ export function Featured({ items }: { items: (Experience & { photo: Photo })[] }
       <div className="feature-frame" aria-hidden="true">
         {items.map((item, index) => <div className="chapter-layer" data-active={index === active} key={item.id}><Picture photo={item.photo} /></div>)}
       </div>
-      <div className="chapter-footer"><span>Illustrative imagery</span><div aria-label="Preview an experience">{items.map((entry, index) => <button type="button" key={entry.id} aria-label={"Preview " + entry.name} aria-pressed={active === index} onClick={() => setActive(index)}><i /></button>)}</div></div>
+      <div className="chapter-footer"><div aria-label="Preview an experience">{items.map((entry, index) => <button type="button" key={entry.id} aria-label={"Preview " + entry.name} aria-pressed={active === index} onClick={() => setActive(index)}><i /></button>)}</div></div>
     </div>
     <div className="feature-rail" id="feature-track" ref={rail}>{items.map((entry, index) => <article key={entry.id} id={"feature-" + entry.id} data-index={index} data-active={index === active}>
       <div className="feature-mobile"><Picture photo={entry.photo} /></div>
       <h3><button type="button" className="feature-select" aria-pressed={active === index} onClick={() => { if (matchMedia("(max-width: 740px)").matches) jump(index); else setActive(index); }}>{entry.name}</button></h3><p>{entry.copy}</p>
       <div className="action-row"><Link className="ink-link" href={experienceUrl(entry)}>Explore experience<span className="sr-only">{": " + entry.name}</span></Link><AddExperience id={entry.id} compact /></div>
     </article>)}</div>
-    <div className="feature-mobile-nav"><span>Illustrative imagery</span><div aria-label="Go to an experience">{items.map((entry, index) => <button key={entry.id} type="button" aria-label={"Show " + entry.name} aria-controls="feature-track" aria-current={active === index ? "true" : undefined} onClick={() => jump(index)}><i /></button>)}</div></div>
+    <div className="feature-mobile-nav"><div aria-label="Go to an experience">{items.map((entry, index) => <button key={entry.id} type="button" aria-label={"Show " + entry.name} aria-controls="feature-track" aria-current={active === index ? "true" : undefined} onClick={() => jump(index)}><i /></button>)}</div></div>
   </div>;
 }
 
@@ -113,7 +113,7 @@ export function Catalogue({ items }: { items: Experience[] }) {
   const shown = items.filter(item => (!filter || item.category === filter) && [item.name, item.copy, item.category, item.seoTitle ?? ""].some(text => text.toLowerCase().includes(query)));
   const active = shown.find(item => item.id === preview) ?? shown[0];
   function previewContent(item: Experience) {
-    return <>{item.photo ? <Picture key={item.id} photo={item.photo} className="catalogue-picture" /> : <div className="catalogue-no-photo" key={item.id}><p>{item.copy}</p></div>}<figcaption><div>{item.name}<small>{availabilityLabel(item)}</small></div>{item.photo && <span>Illustrative imagery</span>}</figcaption></>;
+    return <>{item.photo ? <Picture key={item.id} photo={item.photo} className="catalogue-picture" /> : <div className="catalogue-no-photo" key={item.id}><p>{item.copy}</p></div>}<figcaption><div>{item.name}<small>{availabilityLabel(item)}</small></div></figcaption></>;
   }
   return <div className="catalogue">
     <div className="catalogue-controls"><div className="filter-bar" aria-label="Filter by category">
