@@ -7,6 +7,7 @@ import { EventBuilder } from "./event-builder";
 import { HomeDiscovery } from "./home-discovery";
 import { HomeEvents, HomeGallery, HomeMachines } from "./home-sections";
 import { HomeAbout, HomeAdvantages, HomeAgencies, HomeCoverage, HomeFaq, HomeFinal, HomeProcess, questions } from "./home-information";
+import { HomeScrollMotion } from "./home-scroll-motion";
 import { experiences, featuredExperience, photos } from "./programme";
 import { absoluteUrl, whatsapp } from "./site-config";
 import { JsonLd, organization } from "./schema";
@@ -55,5 +56,6 @@ export default function Home() {
     <HomeGallery />
     <HomeFaq />
     <HomeFinal />
+    <HomeScrollMotion />
   </main>;
 }
